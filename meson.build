@@ -12,7 +12,7 @@ project(
 
 diff = find_program('diff')
 md4c = dependency('md4c', version: '>=0.5')
-sigtrace = dependency('sigtrace', version: '>=0.1', required: false)
+raisetrace = dependency('raisetrace', version: '>=0.2', required: false)
 
 add_project_arguments(
     '-D_POSIX_C_SOURCE=200809L',
@@ -22,8 +22,8 @@ add_project_arguments(
     language: 'c'
 )
 
-if sigtrace.found()
-    add_project_arguments('-D_HAS_SIGTRACE', language: 'c')
+if raisetrace.found()
+    add_project_arguments('-D_HAS_RAISETRACE', language: 'c')
 endif
 
 sources = files(
@@ -46,7 +46,7 @@ md2manc = executable(
     'md2manc',
     sources,
     entities,
-    dependencies: [md4c, sigtrace],
+    dependencies: [md4c, raisetrace],
     install: true
 )
 

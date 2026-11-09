@@ -6,8 +6,8 @@
 #define OPTPARSE_IMPLEMENTATION
 #include "optparse.h"
 
-#ifdef _HAS_SIGTRACE
-#include <sigtrace.h>
+#ifdef _HAS_RAISETRACE
+#include <raisetrace.h>
 #endif
 
 #include <md4c.h>
@@ -365,8 +365,8 @@ static void infer_title_and_section(char *path)
 
 int main(int argc, char **argv)
 {
-#ifdef _HAS_SIGTRACE
-    sigtrace(sigtrace_faults);
+#ifdef _HAS_RAISETRACE
+    raisetrace(raisetrace_faults);
 #endif
 
     int inarg = parse_options(argv);

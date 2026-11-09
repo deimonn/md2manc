@@ -26,7 +26,7 @@ See [**md2manc**(1)](docs/md2manc.1.md) for details.
 - C99 compiler
 - Meson ≥1.1
 - [md4c](https://github.com/mity/md4c) ≥0.5
-- (Optional) [sigtrace](https://github.com/deimonn/sigtrace) ≥0.1
+- (Optional) [raisetrace](https://github.com/deimonn/raisetrace) ≥0.2
 
 ### Procedure
 
