@@ -24,27 +24,31 @@ See [**md2manc**(1)](docs/md2manc.1.md) for details.
 
 - UNIX-like environment (use [MSYS2](https://www.msys2.org/) on Windows)
 - C99 compiler
-- Meson ≥1.1
+- Make
+- Python 3
 - [md4c](https://github.com/mity/md4c) ≥0.5
 - (Optional) [raisetrace](https://github.com/deimonn/raisetrace) ≥0.2
+  - Used for stack tracing on fault; pass `RAISETRACE=0` to Make to omit
 
 ### Procedure
 
-1. Configure and change into the build directory with `meson setup builddir && cd builddir`
+Build with `make`, install with `make install`, run tests with `make check`.
 
-2. Build with `ninja`
+The default configuration is a debug build. To build and install a release configuration, try:
 
-3. Optionally install the tool with `ninja install`
+```Shell
+make CFLAGS="-O2" install
+```
 
-See Meson's [Quickstart Guide](https://mesonbuild.com/Quick-guide.html).
+Configuration must be done by overriding values as per above. Environment variables are ignored. All options, their default values, and their explanations can be found at the top of the [Makefile](Makefile).
 
 ## Contributing
 
 Contributions are welcome. The code here follows the [Linux kernel coding style](https://kernel.org/doc/html/latest/process/coding-style.html) but with 4-space indentation, disregarding the **Conditional Compilation** section, and disregarding that which is only applicable inside the kernel.
 
-Code format is partially enforced using GNU indent by the [check_format.sh](check_format.sh) script, which prints out a diff when changes are necessary. Invoke it like `./check_format.sh` (ensure you have `indent` installed).
+Code format is partially enforced using GNU indent through a script that prints out a diff when changes are necessary. Run it via `make format` (ensure you have `indent` installed).
 
-Beyond that, if you wish to contribute changes to the project, just ensure it builds cleanly and that all tests are passing.
+Beyond that, if you wish to contribute changes to the project, just ensure the default debug configuration builds cleanly and that all tests are passing.
 
 ## Future directions
 

@@ -6,7 +6,7 @@
 #define OPTPARSE_IMPLEMENTATION
 #include "optparse.h"
 
-#ifdef _HAS_RAISETRACE
+#if _HAS_RAISETRACE
 #include <raisetrace.h>
 #endif
 
@@ -365,7 +365,7 @@ static void infer_title_and_section(char *path)
 
 int main(int argc, char **argv)
 {
-#ifdef _HAS_RAISETRACE
+#if _HAS_RAISETRACE
     raisetrace(raisetrace_faults);
 #endif
 
