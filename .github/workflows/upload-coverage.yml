@@ -6,11 +6,13 @@ on:
       - '*'
     paths:
       - '.github/workflows/upload-coverage.yml'
-      - 'docs/**'
-      - 'src/**'
-      - 'tests/**'
-      - 'generate_named_entities.py'
-      - 'meson.build'
+      - 'Makefile'
+      - '**.c'
+      - '**.h'
+      - '**.md'
+      - '**.out'
+      - '**.py'
+      - '**.json'
 jobs:
   upload-coverage:
     name: Upload coverage

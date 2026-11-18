@@ -4,21 +4,25 @@ on:
   pull_request:
     paths:
       - '.github/workflows/build.yml'
-      - 'docs/**'
-      - 'src/**'
-      - 'tests/**'
-      - 'generate_named_entities.py'
-      - 'meson.build'
+      - 'Makefile'
+      - '**.c'
+      - '**.h'
+      - '**.md'
+      - '**.out'
+      - '**.py'
+      - '**.json'
   push:
     branches:
       - '*'
     paths:
       - '.github/workflows/build.yml'
-      - 'docs/**'
-      - 'src/**'
-      - 'tests/**'
-      - 'generate_named_entities.py'
-      - 'meson.build'
+      - 'Makefile'
+      - '**.c'
+      - '**.h'
+      - '**.md'
+      - '**.out'
+      - '**.py'
+      - '**.json'
   release:
     types: ['published']
 jobs:
