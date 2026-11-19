@@ -79,13 +79,9 @@ format:
 .1.md.1:
 	./md2manc -d "$(DATE)" -S "md2manc $(VERSION)" $< > $@
 
-block.o: block.h diagnostic.h
-diagnostic.o: diagnostic.h
-main.o: block.h diagnostic.h span.h text.h optparse.h
-span.o: span.h diagnostic.h
-text.o: text.h block.h diagnostic.h entities.h span.h
-
+$(OBJS): md2manc.h
 $(DOCS): md2manc
+main.o: optparse.h
 
 compile_flags.txt:
 	echo -xc -std=c99 $(CFLAGS) $(CPPFLAGS) | tr " " "\n" > $@

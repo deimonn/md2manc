@@ -1,7 +1,4 @@
-#include "block.h"
-#include "diagnostic.h"
-#include "span.h"
-#include "text.h"
+#include "md2manc.h"
 
 #define OPTPARSE_IMPLEMENTATION
 #include "optparse.h"

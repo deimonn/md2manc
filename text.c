@@ -1,9 +1,4 @@
-#include "text.h"
-
-#include "block.h"
-#include "diagnostic.h"
-#include "entities.h"
-#include "span.h"
+#include "md2manc.h"
 
 #include <ctype.h>
 #include <stdio.h>

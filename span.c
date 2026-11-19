@@ -1,6 +1,4 @@
-#include "span.h"
-
-#include "diagnostic.h"
+#include "md2manc.h"
 
 #include <stdbool.h>
 #include <stdio.h>

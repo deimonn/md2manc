@@ -1,4 +1,4 @@
-#include "diagnostic.h"
+#include "md2manc.h"
 
 #include <stdarg.h>
 #include <stdio.h>

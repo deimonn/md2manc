@@ -1,6 +1,4 @@
-#include "block.h"
-
-#include "diagnostic.h"
+#include "md2manc.h"
 
 #include <md4c.h>
 
