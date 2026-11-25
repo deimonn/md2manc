@@ -59,8 +59,8 @@ uninstall:
 	-cd $(DESTDIR)$(BINDIR) && rm -f md2manc
 	-cd $(DESTDIR)$(MANDIR)/man1 && rm -f $(DOCS)
 
-check:
-	md2manc --no-comment test_basic_conv.md | diff -b - test_basic_conv.out
+check: md2manc
+	./md2manc --no-comment test_basic_conv.md | diff -b - test_basic_conv.out
 
 clean:
 	-rm -f compile_flags.txt md2manc entities.c entities.o $(OBJS) $(DOCS)
