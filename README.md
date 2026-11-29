@@ -48,7 +48,7 @@ Contributions are welcome. The code here follows the [Linux kernel coding style]
 
 Code format is partially enforced using GNU indent through a script that prints out a diff when changes are necessary. Run it via `make format` (ensure you have `indent` installed).
 
-Beyond that, if you wish to contribute changes to the project, just ensure the default debug configuration builds cleanly and that all tests are passing.
+Beyond that, if you wish to contribute changes to the project, just ensure it builds cleanly with `CFLAGS="-Wall -Wextra -Wpedantic -Wvla"` and that all tests are passing.
 
 ## Future directions
 

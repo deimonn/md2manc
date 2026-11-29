@@ -27,9 +27,8 @@ CC = c99
 # archive tool
 AR = ar
 
-# c compilation flags; override without -W* if compiler does not support warning
-# flags
-CFLAGS = -g -O0 -Wall -Wextra -Wpedantic -Wvla
+# c compilation flags
+CFLAGS = -g -O0
 # archive creation flags
 ARFLAGS = rcs
 # c preprocessing flags; if overriding this, make sure to include the original
