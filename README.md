@@ -37,7 +37,7 @@ Build with `make`, install with `make install`, run tests with `make check`.
 The default configuration is a debug build. To build and install a release configuration, try:
 
 ```Shell
-make CFLAGS="-O2" install
+make CFLAGS="-DNDEBUG -O2" && make install
 ```
 
 Configuration must be done by overriding values as per above. Environment variables are ignored. All options, their default values, and their explanations can be found at the top of the [Makefile](Makefile).
