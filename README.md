@@ -34,10 +34,10 @@ See [**md2manc**(1)](docs/md2manc.1.md) for details.
 
 Build with `make`, install with `make install`, run tests with `make check`.
 
-The default configuration is a debug build. To build and install a release configuration, try:
+The default configuration is a release build. To build for debugging, try:
 
 ```Shell
-make CFLAGS="-DNDEBUG -O2" && make install
+make CFLAGS="-g -O0"
 ```
 
 Configuration must be done by overriding values as per above. Environment variables are ignored. All options, their default values, and their explanations can be found at the top of the [Makefile](Makefile).

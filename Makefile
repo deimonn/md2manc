@@ -28,7 +28,7 @@ CC = c99
 AR = ar
 
 # c compilation flags
-CFLAGS = -g -O0
+CFLAGS = -O2 -DNDEBUG
 # archive creation flags
 ARFLAGS = rcs
 # c preprocessing flags; if overriding this, make sure to include the original
