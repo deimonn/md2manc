@@ -26,6 +26,8 @@ DESTDIR =
 CC = c99
 # archive tool
 AR = ar
+# md2manc binary to use to generate man pages; defaults to built binary
+MD2MANC = ./md2manc
 
 # c compilation flags
 CFLAGS = -O2 -DNDEBUG
@@ -76,7 +78,7 @@ format:
 .c.o:
 	$(CC) -c $(CFLAGS) $(CPPFLAGS) -o $@ $<
 .1.md.1:
-	./md2manc -d "$(DATE)" -S "md2manc $(VERSION)" $< > $@
+	$(MD2MANC) -d "$(DATE)" -S "md2manc $(VERSION)" $< > $@
 
 $(OBJS): md2manc.h
 $(DOCS): md2manc
