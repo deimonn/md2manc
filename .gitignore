@@ -59,6 +59,7 @@ test_*
 *.so
 *.pc
 *.[1-8]
+*.exe
 md2manc
 
 # coverage artifacts
