@@ -28,8 +28,8 @@ on:
       - '**.py'
       - '**.json'
 jobs:
-  build:
-    name: Build
+  check-build:
+    name: Check build
     permissions:
       contents: "write"
     strategy:
