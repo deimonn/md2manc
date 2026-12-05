@@ -1,9 +1,9 @@
-name: Check format
+name: Format
 on:
   workflow_dispatch:
   pull_request:
     paths:
-      - '.github/workflows/check-format.yml'
+      - '.github/workflows/format.yml'
       - '.indent.pro'
       - 'check_format.sh'
       - '**.c'
@@ -12,7 +12,7 @@ on:
     branches:
       - '*'
     paths:
-      - '.github/workflows/check-format.yml'
+      - '.github/workflows/format.yml'
       - '.indent.pro'
       - 'check_format.sh'
       - '**.c'
