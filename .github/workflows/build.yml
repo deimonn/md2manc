@@ -36,5 +36,3 @@ jobs:
     with:
       runner: ${{ matrix.runner }}
       build-type: debug
-    secrets:
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
