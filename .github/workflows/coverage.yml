@@ -1,11 +1,11 @@
-name: Upload coverage
+name: Coverage
 on:
   workflow_dispatch:
   push:
     branches:
       - '*'
     paths:
-      - '.github/workflows/upload-coverage.yml'
+      - '.github/workflows/coverage.yml'
       - 'Makefile'
       - '**.c'
       - '**.h'
