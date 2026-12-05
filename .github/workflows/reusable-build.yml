@@ -74,7 +74,7 @@ jobs:
           mkdir -p staging/md2manc/share/licenses/md2manc
           cp LICENSE staging/md2manc/share/licenses/md2manc
           mkdir -p staging/md2manc/share/licenses/md4c
-          cp staging/md4c/LICENSE staging/md2manc/licenses/md4c
+          cp staging/md4c/LICENSE staging/md2manc/share/licenses/md4c
 
       - name: Package
         run: tar -C staging -vacf "md2manc-$BUILD_LABEL.tar.gz" md2manc
