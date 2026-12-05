@@ -23,9 +23,6 @@ jobs:
     defaults:
       run:
         shell: bash
-    env:
-      BUILD_LABEL: ${{ runner.os }}-${{ runner.arch }}
-      BUILD_TYPE: ${{ inputs.build-type }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -50,6 +47,8 @@ jobs:
           cd build
           make && make install
           cp "$RUNNER_TEMP/md4c/LICENSE.md" "$GITHUB_WORKSPACE/staging/md4c/LICENSE"
+        env:
+          BUILD_TYPE: ${{ inputs.build-type }}
         working-directory: ${{ runner.temp }}
 
       - name: Build md2manc
@@ -82,6 +81,8 @@ jobs:
 
       - name: Package
         run: tar -C staging -vacf "md2manc-$BUILD_LABEL.tar.gz" md2manc
+        env:
+          BUILD_LABEL: ${{ runner.os }}-${{ runner.arch }}
 
       - name: Upload artifact
         uses: actions/upload-artifact@v7
@@ -93,4 +94,5 @@ jobs:
         run: gh release upload "$GITHUB_REF_NAME" "md2manc-$BUILD_LABEL.tar.gz"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BUILD_LABEL: ${{ runner.os }}-${{ runner.arch }}
         if: inputs.release
