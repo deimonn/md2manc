@@ -23,8 +23,6 @@ on:
       - '**.out'
       - '**.py'
       - '**.json'
-  release:
-    types: ['published']
 jobs:
   build:
     name: Build
@@ -33,89 +31,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: ubuntu-26.04
-            label: linux-x64
-            shell: sh
-            deps: sudo apt install -y libmd4c-dev
-
-          - os: ubuntu-26.04-arm
-            label: linux-arm64
-            shell: sh
-            deps: sudo apt install -y libmd4c-dev
-
-          - os: macos-26-intel
-            label: macos-x64
-            shell: sh
-            deps: brew install md4c
-
-          - os: macos-26
-            label: macos-arm64
-            shell: sh
-            deps: brew install md4c
-
-          - os: windows-2025
-            label: windows-x64
-            shell: msys2 {0}
-            msystem: UCRT64
-            deps: 'base-devel: git github-cli gcc md4c'
-
-          - os: windows-11-arm
-            label: windows-arm64
-            shell: msys2 {0}
-            msystem: CLANGARM64
-            deps: 'base-devel: git github-cli gcc md4c'
-    runs-on: ${{ matrix.os }}
-    defaults:
-      run:
-        shell: ${{ matrix.shell }}
-    steps:
-      - name: Setup environment
-        if: ${{ startsWith(matrix.os, 'windows-') }}
-        uses: msys2/setup-msys2@v2
-        with:
-          msystem: ${{ matrix.msystem }}
-          pacboy: ${{ matrix.deps }}
-
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Fetch dependencies
-        if: ${{ ! startsWith(matrix.os, 'windows-') }}
-        run: ${{ matrix.deps }}
-
-      - name: Build
-        run: make RAISETRACE=0 CFLAGS="-g -O2 -Wall -Wextra -Wpedantic -Wvla"
-
-      - name: Test
-        run: make RAISETRACE=0 CFLAGS="-g -O2 -Wall -Wextra -Wpedantic -Wvla" check
-
-      - name: Install
-        run: make install DESTDIR=staging/md2manc PREFIX=/
-        env:
-          MSYS2_ARG_CONV_EXCL: '*'
-
-      - name: Copy license
-        run: cp LICENSE staging/md2manc
-
-      - name: Copy dependencies
-        if: ${{ startsWith(matrix.os, 'windows-') }}
-        run: |
-          cp /${{ matrix.msystem }}/bin/libmd4c.dll staging/md2manc/bin &&
-          mkdir -p staging/md2manc/licenses &&
-          cp -r /${{ matrix.msystem }}/share/licenses/md4c staging/md2manc/licenses
-
-      - name: Package
-        run: tar -C staging -vacf md2manc-${{ matrix.label }}.tar.gz md2manc
-
-      - name: Upload artifact
-        uses: actions/upload-artifact@v7
-        with:
-          path: md2manc-${{ matrix.label }}.tar.gz
-          archive: false
-
-      - name: Upload release
-        run: gh release upload ${{ github.ref_name }} md2manc-${{ matrix.label }}.tar.gz
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        if: github.event_name == 'release'
+        runner: [ubuntu-26.04, macos-26, windows-2025]
+    uses: $/.github/workflows/reusable/build.yml
+    with:
+      runner: ${{ matrix.runner }}
+      build-type: debug
+    secrets:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
