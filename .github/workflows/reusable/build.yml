@@ -1,0 +1,96 @@
+name: Reusable build
+on:
+  workflow_call:
+    inputs:
+      # runner image
+      runner:
+        required: true
+        type: string
+      # build type; e.g. 'debug' or 'release'
+      build-type:
+        required: true
+        type: string
+      # whether to upload artifacts to the release that triggered the workflow
+      release:
+        required: false
+        type: boolean
+    secrets:
+      GITHUB_TOKEN:
+        required: true
+jobs:
+  reusable_build:
+    runs-on: ${{ inputs.runner }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      BUILD_LABEL: ${{ runner.os }}-${{ runner.arch }}
+      BUILD_TYPE: ${{ inputs.build-type }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Cache md4c
+        id: cache
+        uses: actions/cache@v6
+        with:
+          path: staging/md4c
+          key: ${{ inputs.runner }}-${{ inputs.build-type }}-md4c-0.5.3-rev1
+
+      - name: Build & install md4c
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth=1 --branch=release-0.5.3 https://github.com/mity/md4c
+          cd md4c
+          cmake -B build -G "Unix Makefiles" \
+                -DBUILD_SHARED_LIBS=OFF \
+                -DCMAKE_BUILD_TYPE="$BUILD_TYPE" \
+                -DCMAKE_INSTALL_PREFIX="$GITHUB_WORKSPACE/staging/md4c" \
+                -DCMAKE_INSTALL_LIBDIR=lib
+          cd build
+          make && make install
+          cp "$RUNNER_TEMP/md4c/LICENSE.md" "$GITHUB_WORKSPACE/staging/md4c/LICENSE"
+        working-directory: ${{ runner.temp }}
+
+      - name: Build md2manc
+        run: |
+          make CC=cc \
+               CFLAGS="$CFLAGS -Istaging/md4c/include -Wall -Wextra -Wpedantic -Wvla" \
+               LDFLAGS="-Lstaging/md4c/lib" \
+               RAISETRACE=0
+        env:
+          CFLAGS: ${{ case(inputs.build-type == 'debug', '-g -O0', '-O2 -DNDEBUG') }}
+
+      - name: Test md2manc
+        run: |
+          make CC=cc \
+               CFLAGS="$CFLAGS -Istaging/md4c/include -Wall -Wextra -Wpedantic -Wvla" \
+               LDFLAGS="-Lstaging/md4c/lib" \
+               RAISETRACE=0 check
+        env:
+          CFLAGS: ${{ case(inputs.build-type == 'debug', '-g -O0', '-O2 -DNDEBUG') }}
+
+      - name: Install md2manc
+        run: make PREFIX=staging/md2manc install
+
+      - name: Copy licenses
+        run: |
+          mkdir -p staging/md2manc/share/licenses/md2manc
+          cp LICENSE staging/md2manc/share/licenses/md2manc
+          mkdir -p staging/md2manc/share/licenses/md4c
+          cp staging/md4c/LICENSE staging/md2manc/licenses/md4c
+
+      - name: Package
+        run: tar -C staging -vacf "md2manc-$BUILD_LABEL.tar.gz" md2manc
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          path: md2manc-${{ env.BUILD_LABEL }}.tar.gz
+          archive: false
+
+      - name: Upload to release
+        run: gh release upload "$GITHUB_REF_NAME" "md2manc-$BUILD_LABEL.tar.gz"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        if: inputs.release
