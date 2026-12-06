@@ -32,7 +32,7 @@ jobs:
         run: make RAISETRACE=0 CFLAGS="-g -O0 --coverage" LDFLAGS="-g --coverage" check
 
       - name: Compile coverage
-        run: make cov
+        run: make cov HTML_REPORT=0
 
       - name: Upload coverage
         uses: coverallsapp/github-action@v2
