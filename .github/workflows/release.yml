@@ -1,0 +1,20 @@
+name: Release
+on:
+  workflow_dispatch:
+  release:
+    types: ['published']
+jobs:
+  upload-binaries:
+    name: Upload binaries
+    permissions:
+      contents: "write"
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-26.04, ubuntu-26.04-arm, macos-26-intel, macos-26, windows-2025, windows-11-arm]
+        config: [Debug, Release]
+    uses: $/.github/workflows/reusable-build.yml
+    with:
+      runner: ${{ matrix.runner }}
+      build-type: ${{ matrix.config }}
+      release: true
