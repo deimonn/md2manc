@@ -30,8 +30,6 @@ on:
 jobs:
   check-build:
     name: Check build
-    permissions:
-      contents: "write"
     strategy:
       fail-fast: false
       matrix:
