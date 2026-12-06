@@ -22,6 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Added support for building and running md2manc on Windows
 - Added `--title`, `--section`, `--date`, `--source` and `--volume` flags as synonyms to their short option counterparts
+- Project now distributes binary archives on release
 
 ### Fixed
 
