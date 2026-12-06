@@ -70,7 +70,7 @@ clean:
 
 cov:
 	lcov -c -d . -o app.info
-	[ $(HTML_REPORT) = 1 ] && genhtml app.info -o html_report
+	[ $(HTML_REPORT) = 0 ] || genhtml app.info -o html_report
 
 flags:
 	echo -xc -std=c99 $(CFLAGS) $(CPPFLAGS) | tr " " "\n" > compile_flags.txt
