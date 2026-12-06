@@ -39,4 +39,4 @@ jobs:
     uses: $/.github/workflows/reusable-build.yml
     with:
       runner: ${{ matrix.runner }}
-      build-type: debug
+      build-type: Debug

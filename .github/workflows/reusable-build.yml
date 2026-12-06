@@ -6,7 +6,7 @@ on:
       runner:
         required: true
         type: string
-      # build type; e.g. 'debug' or 'release'
+      # build type; e.g. 'Debug' or 'Release'
       build-type:
         required: true
         type: string
@@ -55,7 +55,7 @@ jobs:
                LDFLAGS="-Lstaging/md4c/lib" \
                RAISETRACE=0
         env:
-          CFLAGS: ${{ case(inputs.build-type == 'debug', '-g -O0', '-O2 -DNDEBUG') }}
+          CFLAGS: ${{ case(inputs.build-type == 'Debug', '-g -O0', '-O2 -DNDEBUG') }}
 
       - name: Test md2manc
         run: |
@@ -64,7 +64,7 @@ jobs:
                LDFLAGS="-Lstaging/md4c/lib" \
                RAISETRACE=0 check
         env:
-          CFLAGS: ${{ case(inputs.build-type == 'debug', '-g -O0', '-O2 -DNDEBUG') }}
+          CFLAGS: ${{ case(inputs.build-type == 'Debug', '-g -O0', '-O2 -DNDEBUG') }}
 
       - name: Install md2manc
         run: make PREFIX=staging/md2manc install
