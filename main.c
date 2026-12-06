@@ -186,6 +186,7 @@ static int enter_block(MD_BLOCKTYPE type, void *detail, void *userdata)
         return enter_paragraph();
     default:
         assert(!"unhandled block type");
+        abort();
     }
 }
 
@@ -215,6 +216,7 @@ static int leave_block(MD_BLOCKTYPE type, void *detail, void *userdata)
         return leave_paragraph();
     default:
         assert(!"unhandled block type");
+        abort();
     }
 }
 
@@ -235,6 +237,7 @@ static int enter_span(MD_SPANTYPE type, void *detail, void *userdata)
         return 0;
     default:
         assert(!"unhandled span type");
+        abort();
     }
 }
 
@@ -256,6 +259,7 @@ static int leave_span(MD_SPANTYPE type, void *detail, void *userdata)
         return 0;
     default:
         assert(!"unhandled span type");
+        abort();
     }
 }
 
@@ -282,6 +286,7 @@ static int text(MD_TEXTTYPE type, const MD_CHAR *text, MD_SIZE size,
         return print_code(text, size);
     default:
         assert(!"unhandled text type");
+        abort();
     }
 }
 
