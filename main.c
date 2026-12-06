@@ -46,13 +46,13 @@ static const char *const usage =
 
 static const char *const version = "md2manc version %s\n";
 
-static void print_usage_and_exit(char *argv0)
+static md2manc_noreturn void print_usage_and_exit(char *argv0)
 {
     printf(usage, argv0);
     exit(0);
 }
 
-static void print_version_and_exit(void)
+static md2manc_noreturn void print_version_and_exit(void)
 {
     printf(version, _PROGRAM_VERSION);
     exit(0);

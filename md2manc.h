@@ -10,10 +10,17 @@
 #define md2manc_printf(FORMAT_IDX, FIRST_ARG) \
     __attribute__((__format__(__printf__, FORMAT_IDX, FIRST_ARG)))
 #endif
+#if __has_attribute(__noreturn__)
+#define md2manc_noreturn __attribute__((__noreturn__))
+#endif
 #endif
 
 #ifndef md2manc_printf
 #define md2manc_printf(FORMAT_IDX, FIRST_ARG)
+#endif
+
+#ifndef md2manc_noreturn
+#define md2manc_noreturn
 #endif
 
 //=========//
