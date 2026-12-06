@@ -47,7 +47,7 @@ OBJS = block.o diagnostic.o main.o span.o text.o
 # manpage list
 DOCS = md2manc.1
 
-all: compile_flags.txt md2manc $(DOCS)
+all: md2manc $(DOCS)
 
 install:
 	mkdir -p $(DESTDIR)$(BINDIR)
@@ -72,6 +72,10 @@ cov:
 	lcov -c -d . -o app.info
 	[ $(HTML_REPORT) = 1 ] && genhtml app.info -o html_report
 
+flags:
+	echo -xc -std=c99 $(CFLAGS) $(CPPFLAGS) | tr " " "\n" > compile_flags.txt
+	echo -Wno-empty-translation-unit >> compile_flags.txt
+
 format:
 	sh check_format.sh
 
@@ -83,10 +87,6 @@ format:
 $(OBJS): md2manc.h
 $(DOCS): md2manc
 main.o: optparse.h
-
-compile_flags.txt:
-	echo -xc -std=c99 $(CFLAGS) $(CPPFLAGS) | tr " " "\n" > $@
-	echo -Wno-empty-translation-unit >> $@
 
 entities.c: entities.json generate_named_entities.py
 	python generate_named_entities.py entities.json > $@
