@@ -137,8 +137,10 @@ static int print_document_header(void)
 
     char *uptitle = strdup(title);
 
-    if (!uptitle)
+    if (!uptitle) {
         error("out of memory");
+        exit(1);
+    }
 
     for (char *cur = uptitle; *cur; cur++)
         *cur = toupper(*cur);
