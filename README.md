@@ -22,7 +22,7 @@ See [**md2manc**(1)](docs/md2manc.1.md) for details.
 
 ### Prerequisites
 
-- UNIX-like environment (use [MSYS2](https://www.msys2.org/) on Windows)
+- UNIX shell
 - C99 compiler
 - Make
 - Python 3
