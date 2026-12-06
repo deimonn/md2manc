@@ -81,10 +81,10 @@ int leave_paragraph(void);
 // diagnostic.c //
 //==============//
 
-/* Generate a warning but otherwise continue with conversion. Returns 0. */
+/* Generate a warning. Returns 0. */
 int warning(const char *format, ...) md2manc_printf(1, 2);
 
-/* Generate an error and stop execution. */
+/* Generate an error. */
 void error(const char *format, ...) md2manc_printf(1, 2);
 
 //============//
