@@ -64,8 +64,8 @@ check: md2manc
 	./md2manc --no-comment test_basic_conv.md | diff -b - test_basic_conv.out
 
 clean:
-	-rm -f compile_flags.txt md2manc entities.c entities.o $(OBJS) $(DOCS)
-	-rm -f app.info *.gcno *.gcda $(TESTS)
+	-rm -f compile_flags.txt md2manc md2manc.exe entities.c entities.o \
+	       app.info *.gcno *.gcda $(OBJS) $(DOCS) $(TESTS)
 	-rm -rf html_report/
 
 cov:
