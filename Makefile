@@ -29,6 +29,11 @@ AR = ar
 # md2manc binary to use to generate man pages; defaults to built binary
 MD2MANC = ./md2manc
 
+# lcov invocation
+LCOV = lcov
+# genhtml invocation
+GENHTML = genhtml
+
 # c compilation flags
 CFLAGS = -O2 -DNDEBUG
 # archive creation flags
@@ -69,8 +74,8 @@ clean:
 	-rm -rf html_report/
 
 cov:
-	lcov -c -d . -o app.info
-	[ $(HTML_REPORT) = 0 ] || genhtml app.info -o html_report
+	$(LCOV) -c -d . -o app.info
+	[ $(HTML_REPORT) = 0 ] || $(GENHTML) -o html_report app.info
 
 flags:
 	echo -xc -std=c99 $(CFLAGS) $(CPPFLAGS) | tr " " "\n" > compile_flags.txt
