@@ -371,8 +371,10 @@ int main(int argc, char **argv)
     int inarg = parse_options(argv);
     char *inpath = argv[inarg];
 
-    if (inarg + 1 < argc)
+    if (inarg + 1 < argc) {
         error("cannot process more than one input file at a time");
+        exit(1);
+    }
 
     FILE *instream;
 

@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Fixed
 
 - Fixed attempt to continue execution after an out-of-memory error during document header generation
+- Fixed execution continuing after erroring when multiple input files were passed
 
 ## [0.2.0](https://github.com/deimonn/md2manc/compare/0.1.1...0.2.0) - 2026-10-12
 
