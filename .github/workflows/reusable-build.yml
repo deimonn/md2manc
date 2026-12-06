@@ -79,17 +79,17 @@ jobs:
       - name: Package
         run: tar -C staging -vacf "md2manc-$BUILD_LABEL.tar.gz" md2manc
         env:
-          BUILD_LABEL: ${{ runner.os }}-${{ runner.arch }}
+          BUILD_LABEL: ${{ runner.os }}-${{ runner.arch }}-${{ inputs.build-type }}
 
       - name: Upload artifact
         uses: actions/upload-artifact@v7
         with:
-          path: md2manc-${{ runner.os }}-${{ runner.arch }}.tar.gz
+          path: md2manc-${{ runner.os }}-${{ runner.arch }}-${{ inputs.build-type }}.tar.gz
           archive: false
 
       - name: Upload to release
         run: gh release upload "$GITHUB_REF_NAME" "md2manc-$BUILD_LABEL.tar.gz"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          BUILD_LABEL: ${{ runner.os }}-${{ runner.arch }}
+          BUILD_LABEL: ${{ runner.os }}-${{ runner.arch }}-${{ inputs.build-type }}
         if: inputs.release
