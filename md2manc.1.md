@@ -101,7 +101,7 @@ Secondly, fenced code blocks will be highlighted when given one of the following
 
   Going by the **man-pages**(7) definition, for C function documentation everything should be **bold** except for parameters, which should be _italics_.
 
-  **md2manc** instead sets both parameters and fields in *italics*, while setting struct and union tags, variable names and function names in **bold**. Everything else gets the regular font.
+  **md2manc** instead sets both parameters and fields in *italics*, while setting struct and union tags plus variable, macro and function names in **bold**. Everything else gets the regular font.
 
   This is done to provide some cleaner visual distinction between the various elements of C code, where the old convention doesn't feel as helpful.
 

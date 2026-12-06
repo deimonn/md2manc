@@ -79,7 +79,7 @@ static void clear_line(void)
 
 static bool is_identifier_starter(int c)
 {
-    return isalpha(c) || c == '_';
+    return isalpha(c) || c == '_' || c == '#';
 }
 
 static bool is_identifier(int c)
@@ -100,14 +100,14 @@ static int print_c_code(const char *text, unsigned int size)
     bool in_token = false;
     bool is_variable = line_length >= 7 && memcmp(line, "extern ", 7) == 0;
     bool is_typedef = line_length >= 8 && memcmp(line, "typedef ", 8) == 0;
-    bool follows_struct_or_union_kw = false;
+    bool follows_def_kw = false;
 
     for (unsigned int i = 0; i < line_length; i++) {
         int cc = line[i];
 
         if (!in_token && is_identifier_starter(cc)) {
-            if (follows_struct_or_union_kw) {
-                follows_struct_or_union_kw = false;
+            if (follows_def_kw) {
+                follows_def_kw = false;
                 in_token = true;
                 printf("\\fB");
                 putchar(cc);
@@ -133,14 +133,21 @@ static int print_c_code(const char *text, unsigned int size)
 
             if (len == 5 && memcmp(line + i, "union", len) == 0) {
                 printf("union");
-                follows_struct_or_union_kw = true;
+                follows_def_kw = true;
                 i += len - 1;
                 continue;
             }
 
             if (len == 6 && memcmp(line + i, "struct", len) == 0) {
                 printf("struct");
-                follows_struct_or_union_kw = true;
+                follows_def_kw = true;
+                i += len - 1;
+                continue;
+            }
+
+            if (len == 7 && memcmp(line + i, "#define", len) == 0) {
+                printf("#define");
+                follows_def_kw = true;
                 i += len - 1;
                 continue;
             }
@@ -168,7 +175,7 @@ static int print_c_code(const char *text, unsigned int size)
         }
 
         if (!isspace(cc))
-            follows_struct_or_union_kw = false;
+            follows_def_kw = false;
 
         if (in_token && (isspace(cc) || strchr(",;()[]{}", cc))) {
             in_token = false;

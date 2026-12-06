@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased](https://github.com/deimonn/md2manc/compare/0.2.0...HEAD)
 
+### Added
+
+- Added highlighting for `#define` macro definitions in the synopsis
+
 ### Changed
 
 - Project no longer requires Meson to build, only plain UNIX utilities
