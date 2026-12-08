@@ -17,4 +17,4 @@ jobs:
     with:
       runner: ${{ matrix.runner }}
       build-type: ${{ matrix.config }}
-      release: true
+      release: ${{ github.event_name == 'release' }}
