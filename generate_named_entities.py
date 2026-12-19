@@ -17,7 +17,8 @@ print('#include <strings.h>')
 print('')
 print('/* LCOV_EXCL_START */')
 print('')
-print('int parse_named_entity(const char *entity) {')
+print('int parse_named_entity(const char *entity)')
+print('{')
 
 for entity, definition in entity_map.items():
     if not entity.endswith(';'):
