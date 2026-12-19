@@ -46,18 +46,6 @@ static const char *const usage =
 
 static const char *const version = "md2manc version %s\n";
 
-static md2manc_noreturn void print_usage_and_exit(char *argv0)
-{
-    printf(usage, argv0);
-    exit(0);
-}
-
-static md2manc_noreturn void print_version_and_exit(void)
-{
-    printf(version, _PROGRAM_VERSION);
-    exit(0);
-}
-
 static const char *title = NULL;
 static const char *section = NULL;
 static const char *date = "";
@@ -94,9 +82,11 @@ static int parse_options(char **argv)
 
         switch (optparse_long(&options, longopts, &longindex)) {
         case 'h':
-            print_usage_and_exit(argv[0]);
+            printf(usage, argv[0]);
+            exit(0);
         case longopt_version:
-            print_version_and_exit();
+            printf(version, _PROGRAM_VERSION);
+            exit(0);
         case 't':
             title = options.optarg;
             continue;
