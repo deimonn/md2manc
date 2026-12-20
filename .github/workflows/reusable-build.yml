@@ -48,21 +48,26 @@ jobs:
           BUILD_TYPE: ${{ inputs.build-type }}
         working-directory: ${{ runner.temp }}
 
+      - name: Fetch raisetrace
+        run: |
+          curl -LO "https://github.com/deimonn/raisetrace/releases/download/0.2.0/$ARCHIVE"
+          tar -C staging -vaxf "$ARCHIVE" raisetrace
+        env:
+          ARCHIVE: raisetrace-${{ runner.os }}-${{ runner.arch }}-${{ inputs.build-type }}.tar.gz
+
       - name: Build md2manc
         run: |
           make CC=cc \
-               CFLAGS="$CFLAGS -Istaging/md4c/include -Wall -Wextra -Wpedantic -Wvla" \
-               LDFLAGS="-Lstaging/md4c/lib" \
-               RAISETRACE=0
+               CFLAGS="$CFLAGS -Istaging/md4c/include -Istaging/raisetrace/include -Wall -Wextra -Wpedantic -Wvla" \
+               LDFLAGS="-Lstaging/md4c/lib -Lstaging/raisetrace/lib"
         env:
           CFLAGS: ${{ case(inputs.build-type == 'Debug', '-g -O0', '-O2 -DNDEBUG') }}
 
       - name: Test md2manc
         run: |
           make CC=cc \
-               CFLAGS="$CFLAGS -Istaging/md4c/include -Wall -Wextra -Wpedantic -Wvla" \
-               LDFLAGS="-Lstaging/md4c/lib" \
-               RAISETRACE=0 check
+               CFLAGS="$CFLAGS -Istaging/md4c/include -Istaging/raisetrace/include -Wall -Wextra -Wpedantic -Wvla" \
+               LDFLAGS="-Lstaging/md4c/lib -Lstaging/raisetrace/lib" check
         env:
           CFLAGS: ${{ case(inputs.build-type == 'Debug', '-g -O0', '-O2 -DNDEBUG') }}
 
@@ -75,6 +80,7 @@ jobs:
           cp LICENSE staging/md2manc/share/licenses/md2manc
           mkdir -p staging/md2manc/share/licenses/md4c
           cp staging/md4c/LICENSE staging/md2manc/share/licenses/md4c
+          cp -r staging/raisetrace/share/licenses/* staging/md2manc/share/licenses/
 
       - name: Package
         run: tar -C staging -vacf "md2manc-$BUILD_LABEL.tar.gz" md2manc
