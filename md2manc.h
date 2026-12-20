@@ -27,23 +27,43 @@
 // block.c //
 //=========//
 
-/* Identifies block mode. */
-enum block_mode {
-    default_block,
-    indented_block,
-    ordered_list_block,
-    unordered_list_block,
-    definition_list_block,
-    c_code_block,
-    usage_code_block
+/* Identifies block types. */
+enum block_type {
+    paragraph,
+    heading,
+    block_quote,
+    ordered_list,
+    unordered_list,
+    definition_list,
+    list_item,
+    code_block,
+    c_synopsis,
+    usage_synopsis
 };
 
-/* Pointer to the mode of the current block. */
-extern enum block_mode *block_mode;
-/* Tracks whether we're currently in a heading block and which level it is. */
-extern int in_heading_block;
+/* Block context. */
+struct block {
+    /* Type of the block. */
+    enum block_type type;
+    /* Skip this number of following paragraph instructions. */
+    int paragraph_traps;
+    /* Next ordered list cardinal. */
+    int cardinal;
+    /* Heading level. */
+    signed char level;
+    /* Whether the list is tight. */
+    bool tight;
+    /* Inset amount. */
+    const char *inset;
+};
+
+/* Pointer to the current block's context. */
+extern struct block *block;
 /* Whether the current block is below a SYNOPSIS heading. */
 extern bool in_synopsis_section;
+
+/* Push a paragraph instruction corresponding to the current block context. */
+void push_paragraph(void);
 
 /* Block quote. */
 int enter_block_quote(void);

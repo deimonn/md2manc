@@ -226,7 +226,7 @@ static int handle_usage_code(const char *text, unsigned int size)
 
 int handle_text(const char *text, unsigned int size)
 {
-    if (in_heading_block == 1)
+    if (block->type == heading && block->level == 1)
         in_synopsis_section = strncasecmp(text, "SYNOPSIS", size) == 0;
 
     put_text(text, size);
@@ -241,11 +241,7 @@ int handle_nullchar(void)
 
 int handle_hard_break(void)
 {
-    if (*block_mode != default_block)
-        put_IP(NULL, NULL);
-    else
-        put_PP();
-
+    push_paragraph();
     return 0;
 }
 
@@ -277,9 +273,9 @@ int handle_entity(const char *text, unsigned int size)
 
 int handle_code(const char *text, unsigned int size)
 {
-    if (*block_mode == c_code_block)
+    if (block->type == c_synopsis)
         return handle_c_code(text, size);
-    if (*block_mode == usage_code_block)
+    if (block->type == usage_synopsis)
         return handle_usage_code(text, size);
 
     put_text(text, size);

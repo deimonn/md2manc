@@ -11,40 +11,44 @@
 
 #define MAX_BLOCK_NESTING 32
 
-//==============//
-// Shared state //
-//==============//
-
-static enum block_mode block_mode_stack[MAX_BLOCK_NESTING];
-enum block_mode *block_mode = block_mode_stack;
-
-static bool tight_list_stack[MAX_BLOCK_NESTING];
-static bool *tight_list = tight_list_stack - 1;
-
-static int skip_paragraph_instructions = 0;
+static struct block block_stack[MAX_BLOCK_NESTING];
+struct block *block = block_stack;
 
 bool in_synopsis_section = false;
-int in_heading_block = 0;
 
-static void push_block_mode(enum block_mode mode)
+static void push_block(struct block new_block)
 {
-    if (block_mode - block_mode_stack > MAX_BLOCK_NESTING) {
+    if (block - block_stack > MAX_BLOCK_NESTING) {
         error("too many nested blocks");
         exit(1);
     }
 
-    if (*block_mode != default_block)
+    if (block->inset)
         put_RS(NULL);
 
-    *++block_mode = mode;
+    block->paragraph_traps = 0;
+    *++block = new_block;
 }
 
-static void pop_block_mode(void)
+static void pop_block(void)
 {
-    block_mode--;
+    block--;
 
-    if (*block_mode != default_block)
+    if (block->inset)
         put_RE(NULL);
+}
+
+void push_paragraph(void)
+{
+    if (block->paragraph_traps) {
+        block->paragraph_traps--;
+        return;
+    }
+
+    if (block->inset)
+        put_IP("\\&", block->inset);
+    else
+        put_PP();
 }
 
 //=============//
@@ -53,13 +57,18 @@ static void pop_block_mode(void)
 
 int enter_block_quote(void)
 {
-    push_block_mode(indented_block);
+    struct block new_block = {
+        .type = block_quote,
+        .inset = "7n"
+    };
+
+    push_block(new_block);
     return 0;
 }
 
 int leave_block_quote(void)
 {
-    pop_block_mode();
+    pop_block();
     return 0;
 }
 
@@ -70,24 +79,26 @@ int leave_block_quote(void)
 int enter_unordered_list(MD_BLOCK_UL_DETAIL *detail)
 {
     if (detail->mark == '+' && !detail->is_tight) {
-        push_block_mode(definition_list_block);
+        struct block new_block = {
+            .type = definition_list
+        };
+
+        push_block(new_block);
         return 0;
     }
 
-    push_block_mode(unordered_list_block);
+    struct block new_block = {
+        .type = unordered_list,
+        .tight = detail->is_tight
+    };
 
-    *++tight_list = detail->is_tight;
-
+    push_block(new_block);
     return 0;
 }
 
 int leave_unordered_list(void)
 {
-    tight_list--;
-
-    pop_block_mode();
-
-    skip_paragraph_instructions = 0;
+    pop_block();
     return 0;
 }
 
@@ -95,27 +106,21 @@ int leave_unordered_list(void)
 // Ordered list //
 //==============//
 
-static int list_cardinal_stack[MAX_BLOCK_NESTING];
-static int *list_cardinal = list_cardinal_stack - 1;
-
 int enter_ordered_list(MD_BLOCK_OL_DETAIL *detail)
 {
-    push_block_mode(ordered_list_block);
+    struct block new_block = {
+        .type = ordered_list,
+        .cardinal = detail->start,
+        .tight = detail->is_tight
+    };
 
-    *++tight_list = detail->is_tight;
-    *++list_cardinal = detail->start;
-
+    push_block(new_block);
     return 0;
 }
 
 int leave_ordered_list(void)
 {
-    tight_list--;
-    list_cardinal--;
-
-    pop_block_mode();
-
-    skip_paragraph_instructions = 0;
+    pop_block();
     return 0;
 }
 
@@ -125,35 +130,58 @@ int leave_ordered_list(void)
 
 int enter_list_item(void)
 {
-    if (*block_mode == unordered_list_block) {
+    assert("list item should only occur within a list" &&
+           (block->type == ordered_list || block->type == unordered_list ||
+            block->type == definition_list));
+
+    struct block new_block = {
+        .type = list_item
+    };
+
+    char cardinal[32];
+
+    switch (block->type) {
+    case unordered_list:
+        new_block.paragraph_traps = 1;
+        new_block.inset = "2n";
+
+        push_block(new_block);
         put_IP("\\(bu", "2n");
-        skip_paragraph_instructions = 1;
-    } else if (*block_mode == ordered_list_block) {
-        char cardinal[32];
+        return 0;
+    case ordered_list:
+        sprintf(cardinal, "(%i)", block->cardinal++);
 
-        sprintf(cardinal, "(%i)", (*list_cardinal)++);
+        new_block.paragraph_traps = 1;
+        new_block.inset = "7n";
 
+        push_block(new_block);
         put_IP(cardinal, "7n");
-        skip_paragraph_instructions = 1;
-    } else if (*block_mode == definition_list_block) {
-        put_TP("7n");
-        skip_paragraph_instructions = 2;
-    } else {
-        assert(!"invalid list item block type");
-    }
+        return 0;
+    case definition_list:
+        new_block.paragraph_traps = 2;
+        new_block.inset = "7n";
 
-    return 0;
+        push_block(new_block);
+        put_TP("7n");
+        return 0;
+    default:
+        assert(!"invalid list item block type");
+        abort();
+    }
 }
 
 int leave_list_item(void)
 {
-    if (*block_mode == definition_list_block && skip_paragraph_instructions) {
-        warning("missing definition in definition list");
-        print_text("\\&");
-        break_line();
+    if (block[-1].type == definition_list && block->paragraph_traps) {
+        warning("missing tag and/or definition in definition list");
+
+        for (; block->paragraph_traps; block->paragraph_traps--) {
+            print_text("\\&");
+            break_line();
+        }
     }
 
-    skip_paragraph_instructions = 0;
+    pop_block();
     return 0;
 }
 
@@ -163,6 +191,13 @@ int leave_list_item(void)
 
 int enter_heading(MD_BLOCK_H_DETAIL *detail)
 {
+    struct block new_block = {
+        .type = heading,
+        .level = detail->level
+    };
+
+    push_block(new_block);
+
     if (detail->level == 1) {
         put_SH(NULL);
     } else if (detail->level == 2) {
@@ -173,19 +208,16 @@ int enter_heading(MD_BLOCK_H_DETAIL *detail)
         warning("heading level %i unsupported", detail->level);
     }
 
-    in_heading_block = detail->level;
     return 0;
 }
 
 int leave_heading(void)
 {
-    if (in_heading_block > 2)
-        put_PP();
-    else
-        break_line();
+    if (block->level <= 2)
+        block[-1].paragraph_traps = 1;
 
-    in_heading_block = 0;
-    skip_paragraph_instructions = 1;
+    pop_block();
+    break_line();
 
     return 0;
 }
@@ -196,27 +228,30 @@ int leave_heading(void)
 
 int enter_code_block(MD_BLOCK_CODE_DETAIL *detail)
 {
+    struct block new_block = {
+        .type = code_block
+    };
+
     if (in_synopsis_section) {
         MD_ATTRIBUTE lang = detail->lang;
 
         if (strncasecmp("C", lang.text, lang.size) == 0)
-            push_block_mode(c_code_block);
+            new_block.type = c_synopsis;
         else if (strncasecmp("Usage", lang.text, lang.size) == 0)
-            push_block_mode(usage_code_block);
-        else
-            push_block_mode(default_block);
+            new_block.type = usage_synopsis;
     } else {
-        push_block_mode(indented_block);
+        new_block.inset = "7n";
         put_IP("\\&", "7n");
     }
 
+    push_block(new_block);
     put_instr("nf");
     return 0;
 }
 
 int leave_code_block(void)
 {
-    pop_block_mode();
+    pop_block();
     put_instr("fi");
     return 0;
 }
@@ -227,16 +262,7 @@ int leave_code_block(void)
 
 int enter_paragraph(void)
 {
-    if (skip_paragraph_instructions) {
-        skip_paragraph_instructions--;
-        return 0;
-    }
-
-    if (*block_mode != default_block)
-        put_IP("\\&", "7n");
-    else
-        put_PP();
-
+    push_paragraph();
     return 0;
 }
 
