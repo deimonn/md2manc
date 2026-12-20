@@ -38,3 +38,29 @@ jobs:
     with:
       runner: ${{ matrix.runner }}
       build-type: Debug
+  check-coverage:
+    name: Check coverage
+    needs: check-build
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Fetch dependencies
+        run: sudo apt install -y libmd4c-dev lcov
+
+      - name: Build
+        run: make RAISETRACE=0 CFLAGS="-g -O0 --coverage" LDFLAGS="-g --coverage"
+
+      - name: Test
+        run: make RAISETRACE=0 CFLAGS="-g -O0 --coverage" LDFLAGS="-g --coverage" check
+
+      - name: Compile coverage
+        run: make cov HTML_REPORT=0
+
+      - name: Upload coverage
+        uses: coverallsapp/github-action@v2
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          file: app.info
+          format: lcov
