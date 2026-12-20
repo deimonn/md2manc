@@ -32,11 +32,10 @@ void set_font(char value)
 
     if (instruction)
         break_line();
-
-    if (font != 'P' && value != 'P')
-        return;
     if (font == value)
         return;
+    if (font != 'P' && value != 'P')
+        printf("\\fP");
 
     font = value;
 

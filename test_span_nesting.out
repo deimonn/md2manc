@@ -1,0 +1,13 @@
+.TH TEST_SPAN_NESTING 1 "" ""
+.nh
+.ad l
+.SH
+Name
+foo \- do something
+.SH
+Synopsis
+\fBbold \fP\fIitalic\fP\fB bold\fP
+.PP
+\fBbold bolder bold\fP
+.PP
+\fIitalic \fP\fBbold\fP\fI italic\fP

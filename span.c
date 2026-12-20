@@ -5,7 +5,12 @@
 #include <stdlib.h>
 #include <string.h>
 
+#define MAX_SPAN_NESTING 32
+
 int suppress_span = 0;
+
+static char font_stack[MAX_SPAN_NESTING] = {'P'};
+static char *font = font_stack;
 
 //==========//
 // Emphasis //
@@ -13,13 +18,14 @@ int suppress_span = 0;
 
 int enter_emphasis(void)
 {
+    *++font = 'I';
     set_font('I');
     return 0;
 }
 
 int leave_emphasis(void)
 {
-    set_font('P');
+    set_font(*--font);
     return 0;
 }
 
@@ -29,13 +35,14 @@ int leave_emphasis(void)
 
 int enter_strong(void)
 {
+    *++font = 'B';
     set_font('B');
     return 0;
 }
 
 int leave_strong(void)
 {
-    set_font('P');
+    set_font(*--font);
     return 0;
 }
 

@@ -63,7 +63,7 @@ With no _input-file_, the _title_ defaults to UNTITLED. Use **-t** to set it exp
 
 - Block quotes just introduce indentation.
 
-- ***Bold-italics*** will just be rendered as **bold**.
+- Only one font type can be rendered at a time (thus `**bold then *italics***` renders as **bold then *italics***).
 
 - Inline code literals are rendered as regular text, but can still be used to avoid interpreting markdown text specially.
 
