@@ -13,12 +13,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - Project no longer requires Meson to build, only plain UNIX utilities
-- Official releases are now statically linked and should not have dependencies on anything other than libc
+- Official releases are now statically linked and should not have dependencies on anything other than libc; they also now ship with **raisetrace** included
 
 ### Fixed
 
 - Fixed attempt to continue execution after an out-of-memory error during document header generation
 - Fixed execution continuing after erroring when multiple input files were passed
+- Fixed non-regular paragraph instructions being omitted when immediately following a heading or subheading
+- Fixed additional paragraphs in unordered list items being overindented
+- Fixed many cases of unnecessary blank lines and broken instructions being generated
 
 ## [0.2.0](https://github.com/deimonn/md2manc/compare/0.1.1...0.2.0) - 2026-10-12
 
