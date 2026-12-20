@@ -9,8 +9,10 @@
 
 int suppress_span = 0;
 
+// *INDENT-OFF*
 static char font_stack[MAX_SPAN_NESTING] = {'P'};
 static char *font = font_stack;
+// *INDENT-ON*
 
 //==========//
 // Emphasis //
