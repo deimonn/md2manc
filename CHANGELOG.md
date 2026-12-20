@@ -17,6 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- Fixed non-relative link elements in headings generating broken output; they are now stripped and generate a warning instead
 - Fixed attempt to continue execution after an out-of-memory error during document header generation
 - Fixed execution continuing after erroring when multiple input files were passed
 - Fixed non-regular paragraph instructions being omitted when immediately following a heading or subheading

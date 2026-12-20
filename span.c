@@ -70,6 +70,11 @@ int enter_link(MD_SPAN_A_DETAIL *detail)
         return 0;
     }
 
+    if (block->type == heading) {
+        warning("ignoring non-relative link in heading");
+        return 0;
+    }
+
     if (href.size >= 7 && memcmp(href.text, "mailto:", 7) == 0) {
         link_type = mail_address;
         put_MT(href.text + 7, href.size - 7);
@@ -88,7 +93,7 @@ int enter_link(MD_SPAN_A_DETAIL *detail)
 
 int leave_link(void)
 {
-    if (link_type == relative_link)
+    if (link_type == relative_link || block->type == heading)
         return 0;
 
     if (link_type == mail_address)

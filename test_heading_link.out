@@ -1,0 +1,11 @@
+.TH TEST_HEADING_LINK 1 "" ""
+.nh
+.ad l
+.SH
+Name
+foo \- do something
+.SH
+Synopsis
+.SS
+Subheading with link
+Above subheading has a non\-relative link.

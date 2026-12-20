@@ -67,6 +67,7 @@ uninstall:
 
 check: md2manc
 	./md2manc --no-comment test_basic_conv.md | diff -b - test_basic_conv.out
+	./md2manc --no-comment test_heading_link.md 2>/dev/null | diff -b - test_heading_link.out
 	./md2manc --no-comment test_span_nesting.md | diff -b - test_span_nesting.out
 
 clean:

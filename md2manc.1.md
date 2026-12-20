@@ -61,6 +61,8 @@ With no _input-file_, the _title_ defaults to UNTITLED. Use **-t** to set it exp
 
 - Thematic breaks (`---`, `***`, `___`) and images are not supported and will generate a warning.
 
+- Links within headings are not supported and will be stripped with a warning (except for relative links; see further below).
+
 - Block quotes just introduce indentation.
 
 - Only one font type can be rendered at a time (thus `**bold then *italics***` renders as **bold then *italics***).
@@ -118,6 +120,8 @@ Secondly, fenced code blocks will be highlighted when given one of the following
 Relative links are purposefully stripped, as they don't make much sense to have in a man page.
 
 This can be used advantageously; e.g. to have a relative link to a man page in a rendered HTML page, but have the actual man page contain a simple **name**(n) reference.
+
+Additionally, relative links in headings won't generate a warning and will just be silently stripped.
 
 # Exit status
 
