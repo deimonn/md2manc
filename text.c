@@ -9,51 +9,6 @@
 
 #define MAX_HIGHLIGHT_LINE_LENGTH 1024
 
-//======//
-// Util //
-//======//
-
-static void set_font(void)
-{
-    if (*text_mode == italic_text)
-        printf("\\fI");
-    else if (*text_mode == bold_text)
-        printf("\\fB");
-}
-
-static void reset_font(void)
-{
-    if (*text_mode == italic_text || *text_mode == bold_text)
-        printf("\\fP");
-}
-
-static void escape_text(const char *text, unsigned int size)
-{
-    if (*text == '.')
-        printf("\\&");
-
-    for (unsigned int i = 0; i < size; i++) {
-        int c = text[i];
-
-        if (c == '-') {
-            printf("\\-");
-            continue;
-        }
-
-        if (c == '"') {
-            printf("\\(dq");
-            continue;
-        }
-
-        if (c == '\\') {
-            printf("\\e");
-            continue;
-        }
-
-        putchar(c);
-    }
-}
-
 //==============//
 // Highlighting //
 //==============//
@@ -87,7 +42,7 @@ static bool is_identifier(int c)
     return isalnum(c) || c == '_';
 }
 
-static int print_c_code(const char *text, unsigned int size)
+static int handle_c_code(const char *text, unsigned int size)
 {
     append_to_line(text, size);
 
@@ -95,7 +50,7 @@ static int print_c_code(const char *text, unsigned int size)
         return 0;
 
     if (*line == '.')
-        printf("\\&");
+        print_text("\\&");
 
     bool in_token = false;
     bool is_variable = line_length >= 7 && memcmp(line, "extern ", 7) == 0;
@@ -109,7 +64,7 @@ static int print_c_code(const char *text, unsigned int size)
             if (follows_def_kw) {
                 follows_def_kw = false;
                 in_token = true;
-                printf("\\fB");
+                set_font('B');
                 putchar(cc);
                 continue;
             }
@@ -126,27 +81,27 @@ static int print_c_code(const char *text, unsigned int size)
             unsigned int len = wb - i;
 
             if (len == 4 && memcmp(line + i, "void", len) == 0) {
-                printf("void");
+                print_text("void");
                 i += len - 1;
                 continue;
             }
 
             if (len == 5 && memcmp(line + i, "union", len) == 0) {
-                printf("union");
+                print_text("union");
                 follows_def_kw = true;
                 i += len - 1;
                 continue;
             }
 
             if (len == 6 && memcmp(line + i, "struct", len) == 0) {
-                printf("struct");
+                print_text("struct");
                 follows_def_kw = true;
                 i += len - 1;
                 continue;
             }
 
             if (len == 7 && memcmp(line + i, "#define", len) == 0) {
-                printf("#define");
+                print_text("#define");
                 follows_def_kw = true;
                 i += len - 1;
                 continue;
@@ -155,17 +110,17 @@ static int print_c_code(const char *text, unsigned int size)
             if (wb < line_length) {
                 if (strchr("(", line[wb])) {
                     in_token = true;
-                    printf("\\fB");
+                    set_font('B');
                 } else if (strchr(",)", line[wb])) {
                     in_token = true;
-                    printf("\\fI");
+                    set_font('I');
                 } else if (line[wb] == ';') {
                     if (is_variable || is_typedef) {
                         in_token = true;
-                        printf("\\fB");
+                        set_font('B');
                     } else {
                         in_token = true;
-                        printf("\\fI");
+                        set_font('I');
                     }
                 }
             }
@@ -179,18 +134,18 @@ static int print_c_code(const char *text, unsigned int size)
 
         if (in_token && (isspace(cc) || strchr(",;()[]{}", cc))) {
             in_token = false;
-            printf("\\fP");
+            set_font('P');
             putchar(cc);
             continue;
         }
 
         if (cc == '-') {
-            printf("\\-");
+            print_text("\\-");
             continue;
         }
 
         if (cc == '\\') {
-            printf("\\e");
+            print_text("\\e");
             continue;
         }
 
@@ -206,7 +161,7 @@ static bool is_usage_separator(int c)
     return isspace(c) || strchr("[]|.", c);
 }
 
-static int print_usage_code(const char *text, unsigned int size)
+static int handle_usage_code(const char *text, unsigned int size)
 {
     append_to_line(text, size);
 
@@ -216,36 +171,36 @@ static int print_usage_code(const char *text, unsigned int size)
     bool in_token = false;
 
     if (!isspace(*line)) {
-        printf("\\fB");
+        set_font('B');
         in_token = true;
     }
 
     int pc;
     int cc = '\n';
 
-    for (unsigned int i = 0; i < line_length; i++) {
+    for (unsigned int i = 0; i < line_length - 1; i++) {
         pc = cc;
         cc = line[i];
 
         if (i && in_token && is_usage_separator(cc)) {
             in_token = false;
-            printf("\\fP");
+            set_font('P');
         }
 
         if (cc == '-') {
             if (!in_token && is_usage_separator(pc)) {
                 in_token = true;
-                printf("\\fB");
+                set_font('B');
             }
 
-            printf("\\-");
+            print_text("\\-");
             continue;
         }
 
         if (isalpha(cc)) {
             if (!in_token && is_usage_separator(pc)) {
                 in_token = true;
-                printf("\\fI");
+                set_font('I');
             }
 
             putchar(cc);
@@ -253,13 +208,14 @@ static int print_usage_code(const char *text, unsigned int size)
         }
 
         if (cc == '\\') {
-            printf("\\e");
+            print_text("\\e");
             continue;
         }
 
         putchar(cc);
     }
 
+    break_line();
     clear_line();
     return 0;
 }
@@ -268,54 +224,46 @@ static int print_usage_code(const char *text, unsigned int size)
 // Text //
 //======//
 
-int print_text(const char *text, unsigned int size)
+int handle_text(const char *text, unsigned int size)
 {
     if (in_heading_block == 1)
         in_synopsis_section = strncasecmp(text, "SYNOPSIS", size) == 0;
 
-    set_font();
-    escape_text(text, size);
-    reset_font();
-
+    put_text(text, size);
     return 0;
 }
 
-int print_nullchar(void)
+int handle_nullchar(void)
 {
-    set_font();
-    printf("\\[uFFFD]");
-    reset_font();
-
+    print_text("\\[uFFFD]");
     return 0;
 }
 
-int print_hard_break(void)
+int handle_hard_break(void)
 {
     if (*block_mode != default_block)
-        printf(".IP\n");
+        put_IP(NULL, NULL);
     else
-        printf(".PP\n");
+        put_PP();
 
     return 0;
 }
 
-int print_soft_break(void)
+int handle_soft_break(void)
 {
-    printf(" ");
+    print_text(" ");
     return 0;
 }
 
-int print_entity(const char *text, unsigned int size)
+int handle_entity(const char *text, unsigned int size)
 {
     char entity[48];
 
     if (size > sizeof(entity) - 1)
-        return print_nullchar();
+        return handle_nullchar();
 
     memcpy(entity, text, size);
     entity[size] = '\0';
-
-    set_font();
 
     if (strncmp(entity, "&#x", 3) == 0)
         printf("\\[u%04lX]", strtoul(entity + 3, NULL, 16));
@@ -324,20 +272,16 @@ int print_entity(const char *text, unsigned int size)
     else if (parse_named_entity(entity) != 0)
         warning("invalid HTML named entity: %s", entity);
 
-    reset_font();
     return 0;
 }
 
-int print_code(const char *text, unsigned int size)
+int handle_code(const char *text, unsigned int size)
 {
     if (*block_mode == c_code_block)
-        return print_c_code(text, size);
+        return handle_c_code(text, size);
     if (*block_mode == usage_code_block)
-        return print_usage_code(text, size);
+        return handle_usage_code(text, size);
 
-    set_font();
-    escape_text(text, size);
-    reset_font();
-
+    put_text(text, size);
     return 0;
 }

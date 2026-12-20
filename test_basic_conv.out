@@ -1,14 +1,17 @@
-.TH "TEST_BASIC_CONV" 1 "" ""
+.TH TEST_BASIC_CONV 1 "" ""
 .nh
 .ad l
-.SH Name
+.SH
+Name
 foo \- do something
-.SH Synopsis
+.SH
+Synopsis
 .nf
 \fBfoo\fP [\fB\-h\fP|\fB\-\-help\fP] [\fIfile\fP...]
 .fi
-.SH Description
-\fBfoo\fP does something, but we don't really know \fIwhat\fP\&.
+.SH
+Description
+\fBfoo\fP does something, but we don't really know \fIwhat\fP.
 .IP \& 7n
 Indent me.
 .IP \& 7n
@@ -21,16 +24,20 @@ List item B.
 Numbered list item A.
 .IP (2) 7n
 Numbered list item B.
-.SH Options
+.SH
+Options
 .TP 7n
 \fB\-h\fP, \fB\-\-help\fP
 Prints help text and exits.
 .TP 7n
 \fIfile\fP
 Input file.
-.SS Subheading 1
+.SS
+Subheading 1
 First subheading.
-.SS Subheading 2
+.SS
+Subheading 2
 Second subheading.
-.SH Exit status
+.SH
+Exit status
 0 on success, non\-zero on error.

@@ -48,7 +48,7 @@ LDFLAGS =
 LDLIBS = -lmd4c $$([ $(RAISETRACE) = 1 ] && echo -lraisetrace -lbacktrace)
 
 # object list
-OBJS = block.o diagnostic.o main.o span.o text.o
+OBJS = block.o diagnostic.o main.o roff.o span.o text.o
 # manpage list
 DOCS = md2manc.1
 

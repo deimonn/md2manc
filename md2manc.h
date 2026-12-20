@@ -95,19 +95,95 @@ void error(const char *format, ...) md2manc_printf(1, 2);
 int parse_named_entity(const char *entity);
 
 //========//
+// roff.c //
+//========//
+
+/* Resets the font back to 'P' and starts a new line if not already at the start
+ * of one. */
+void break_line(void);
+
+/* Set font face; one of 'B', 'I' or 'P'. 'P' is the default; 'B' and 'I' can
+ * only be set if the current font is 'P', otherwise the font must be reset to
+ * 'P' first. If the cursor is currently within an instruction, invokes
+ * break_line(). */
+void set_font(char value);
+
+/* Writes regular text to the output. If the cursor is currently within an
+ * instruction, invokes break_line(). */
+void put_text(const char *text, unsigned int length);
+
+/* Writes raw unescaped text to the output. If the cursor is currently within an
+ * instruction, invokes break_line(). */
+void print_text(const char *format, ...) md2manc_printf(1, 2);
+
+/* Starts a new instruction in the output. */
+void put_instr(const char *instr);
+
+/* Writes a parameter to an instruction in the output. Cursor must be currently
+ * within an instruction line. */
+void put_param(const char *param, unsigned int length);
+
+/* Writes a raw parameter to an instruction in the output. Cursor must be
+ * currently within an instruction line. Parameter text will not be escaped
+ * and should not contain any new lines. */
+void print_param(const char *format, ...) md2manc_printf(1, 2);
+
+/* Breaks and writes a comment to a new line in the output. Comment should not
+ * contain any new lines. */
+void print_comment(const char *format, ...) md2manc_printf(1, 2);
+
+/* Puts a .TH instruction with the provided parameters. identifier and section
+ * are required; the rest are optional. */
+void put_TH(const char *identifier, const char *section,
+            const char *middle_footer, const char *footer_inside,
+            const char *header_middle);
+
+/* Puts a .SH instruction, optionally with the given heading_text. */
+void put_SH(const char *heading_text);
+
+/* Puts a .SS instruction, optionally with the given subheading_text. */
+void put_SS(const char *subheading_text);
+
+/* Puts a .RS instruction, optionally with the given inset_amount. Note that
+ * inset_amount will be passed raw (not escaped). */
+void put_RS(const char *inset_amount);
+
+/* Puts a .RE instruction, optionally with the given inset_level. Note that
+ * inset_level will be passed raw (not escaped). */
+void put_RE(const char *inset_level);
+
+/* Puts a .PP instruction. */
+void put_PP(void);
+
+/* Puts a .TP instruction, optionally with the given indentation. Note that
+ * indentation will be passed raw (not escaped). */
+void put_TP(const char *indentation);
+
+/* Puts a .IP instruction with the provided parameters. Note bullet and space
+ * are both optional and will be passed raw (not escaped). */
+void put_IP(const char *bullet, const char *space);
+
+/* Puts a .MT instruction with the given address. */
+void put_MT(const char *address, unsigned int length);
+
+/* Puts a .ME instruction. Text immediately following it will be considered
+ * trailing text, thus it does not need passing as a parameter. */
+void put_ME(void);
+
+/* Puts a .UR instruction with the given address. */
+void put_UR(const char *uri, unsigned int length);
+
+/* Puts a .UE instruction. Text immediately following it will be considered
+ * trailing text, thus it does not need passing as a parameter. */
+void put_UE(void);
+
+//========//
 // span.c //
 //========//
 
-/* Identifies text mode. */
-enum text_mode {
-    default_text,
-    italic_text,
-    bold_text,
-    suppress_text
-};
-
-/* Pointer to the current text mode. */
-extern enum text_mode *text_mode;
+/* If non-zero, anything that isn't a new instruction should be suppressed for
+ * the current span. */
+extern int suppress_span;
 
 /* Emphasis. */
 int enter_emphasis(void);
@@ -129,22 +205,22 @@ int leave_image(void);
 // text.c //
 //========//
 
-/* Print normal text. */
-int print_text(const char *text, unsigned int size);
+/* Handle normal text. */
+int handle_text(const char *text, unsigned int size);
 
-/* Print null character. */
-int print_nullchar(void);
+/* Handle null character. */
+int handle_nullchar(void);
 
-/* Print hard break. */
-int print_hard_break(void);
+/* Handle hard break. */
+int handle_hard_break(void);
 
-/* Print soft break. */
-int print_soft_break(void);
+/* Handle soft break. */
+int handle_soft_break(void);
 
-/* Parse and print HTML entity. */
-int print_entity(const char *text, unsigned int size);
+/* Parse and handle HTML entity. */
+int handle_entity(const char *text, unsigned int size);
 
-/* Process and print code. */
-int print_code(const char *text, unsigned int size);
+/* Process and handle code text. */
+int handle_code(const char *text, unsigned int size);
 
 #endif

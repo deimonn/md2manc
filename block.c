@@ -34,7 +34,7 @@ static void push_block_mode(enum block_mode mode)
     }
 
     if (*block_mode != default_block)
-        printf(".RS\n");
+        put_RS(NULL);
 
     *++block_mode = mode;
 }
@@ -44,7 +44,7 @@ static void pop_block_mode(void)
     block_mode--;
 
     if (*block_mode != default_block)
-        printf(".RE\n");
+        put_RE(NULL);
 }
 
 //=============//
@@ -126,13 +126,17 @@ int leave_ordered_list(void)
 int enter_list_item(void)
 {
     if (*block_mode == unordered_list_block) {
-        printf(".IP \\(bu 2n\n");
+        put_IP("\\(bu", "2n");
         skip_paragraph_instructions = 1;
     } else if (*block_mode == ordered_list_block) {
-        printf(".IP (%i) 7n\n", (*list_cardinal)++);
+        char cardinal[32];
+
+        sprintf(cardinal, "(%i)", (*list_cardinal)++);
+
+        put_IP(cardinal, "7n");
         skip_paragraph_instructions = 1;
     } else if (*block_mode == definition_list_block) {
-        printf(".TP 7n\n");
+        put_TP("7n");
         skip_paragraph_instructions = 2;
     } else {
         assert(!"invalid list item block type");
@@ -145,11 +149,9 @@ int leave_list_item(void)
 {
     if (*block_mode == definition_list_block && skip_paragraph_instructions) {
         warning("missing definition in definition list");
-        printf("\\&\n");
+        print_text("\\&");
+        break_line();
     }
-
-    if (*tight_list)
-        printf("\n");
 
     skip_paragraph_instructions = 0;
     return 0;
@@ -162,12 +164,12 @@ int leave_list_item(void)
 int enter_heading(MD_BLOCK_H_DETAIL *detail)
 {
     if (detail->level == 1) {
-        printf(".SH ");
+        put_SH(NULL);
     } else if (detail->level == 2) {
-        printf(".SS ");
+        put_SS(NULL);
     } else {
-        printf(".PP\n");
-        printf(".B ");
+        put_PP();
+        set_font('B');
         warning("heading level %i unsupported", detail->level);
     }
 
@@ -177,11 +179,10 @@ int enter_heading(MD_BLOCK_H_DETAIL *detail)
 
 int leave_heading(void)
 {
-    if (in_heading_block > 2) {
-        printf("\n.PP\n");
-    } else {
-        printf("\n");
-    }
+    if (in_heading_block > 2)
+        put_PP();
+    else
+        break_line();
 
     in_heading_block = 0;
     skip_paragraph_instructions = 1;
@@ -206,17 +207,17 @@ int enter_code_block(MD_BLOCK_CODE_DETAIL *detail)
             push_block_mode(default_block);
     } else {
         push_block_mode(indented_block);
-        printf(".IP \\& 7n\n");
+        put_IP("\\&", "7n");
     }
 
-    printf(".nf\n");
+    put_instr("nf");
     return 0;
 }
 
 int leave_code_block(void)
 {
     pop_block_mode();
-    printf(".fi\n");
+    put_instr("fi");
     return 0;
 }
 
@@ -232,15 +233,15 @@ int enter_paragraph(void)
     }
 
     if (*block_mode != default_block)
-        printf(".IP \\& 7n\n");
+        put_IP("\\&", "7n");
     else
-        printf(".PP\n");
+        put_PP();
 
     return 0;
 }
 
 int leave_paragraph(void)
 {
-    printf("\n");
+    break_line();
     return 0;
 }

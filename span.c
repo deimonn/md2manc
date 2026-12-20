@@ -7,30 +7,7 @@
 
 #define MAX_SPAN_NESTING 32
 
-//==============//
-// Shared state //
-//==============//
-
-static enum text_mode text_mode_stack[MAX_SPAN_NESTING];
-enum text_mode *text_mode = text_mode_stack;
-
-static void push_text_mode(enum text_mode mode)
-{
-    if (text_mode - text_mode_stack > MAX_SPAN_NESTING) {
-        error("too many nested spans");
-        exit(1);
-    }
-
-    if (*text_mode == suppress_text)
-        *++text_mode = suppress_text;
-    else
-        *++text_mode = mode;
-}
-
-static void pop_text_mode(void)
-{
-    text_mode--;
-}
+int suppress_span = 0;
 
 //==========//
 // Emphasis //
@@ -38,13 +15,13 @@ static void pop_text_mode(void)
 
 int enter_emphasis(void)
 {
-    push_text_mode(italic_text);
+    set_font('I');
     return 0;
 }
 
 int leave_emphasis(void)
 {
-    pop_text_mode();
+    set_font('P');
     return 0;
 }
 
@@ -54,13 +31,13 @@ int leave_emphasis(void)
 
 int enter_strong(void)
 {
-    push_text_mode(bold_text);
+    set_font('B');
     return 0;
 }
 
 int leave_strong(void)
 {
-    pop_text_mode();
+    set_font('P');
     return 0;
 }
 
@@ -88,16 +65,16 @@ int enter_link(MD_SPAN_A_DETAIL *detail)
 
     if (href.size >= 7 && memcmp(href.text, "mailto:", 7) == 0) {
         link_type = mail_address;
-        printf("\n.MT %.*s\n", href.size - 7, href.text + 7);
+        put_MT(href.text + 7, href.size - 7);
     } else {
         link_type = absolute_link;
-        printf("\n.UR %.*s\n", href.size, href.text);
+        put_UR(href.text, href.size);
     }
 
     is_autolink = detail->is_autolink;
 
     if (is_autolink)
-        push_text_mode(suppress_text);
+        suppress_span++;
 
     return 0;
 }
@@ -107,16 +84,13 @@ int leave_link(void)
     if (link_type == relative_link)
         return 0;
 
-    if (!is_autolink)
-        printf("\n");
-
     if (link_type == mail_address)
-        printf(".ME \\&");
+        put_ME();
     else
-        printf(".UE \\&");
+        put_UE();
 
     if (is_autolink)
-        pop_text_mode();
+        suppress_span--;
 
     return 0;
 }
@@ -128,12 +102,12 @@ int leave_link(void)
 int enter_image(void)
 {
     warning("ignoring image element");
-    push_text_mode(suppress_text);
+    suppress_span++;
     return 0;
 }
 
 int leave_image(void)
 {
-    pop_text_mode();
+    suppress_span--;
     return 0;
 }
