@@ -5,8 +5,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define MAX_SPAN_NESTING 32
-
 int suppress_span = 0;
 
 //==========//
