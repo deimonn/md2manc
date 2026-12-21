@@ -65,7 +65,7 @@ static int handle_c_code(const char *text, unsigned int size)
                 follows_def_kw = false;
                 in_token = true;
                 set_font('B');
-                putchar(cc);
+                print_text("%c", cc);
                 continue;
             }
 
@@ -125,7 +125,7 @@ static int handle_c_code(const char *text, unsigned int size)
                 }
             }
 
-            putchar(cc);
+            print_text("%c", cc);
             continue;
         }
 
@@ -135,7 +135,7 @@ static int handle_c_code(const char *text, unsigned int size)
         if (in_token && (isspace(cc) || strchr(",;()[]{}", cc))) {
             in_token = false;
             set_font('P');
-            putchar(cc);
+            print_text("%c", cc);
             continue;
         }
 
@@ -149,7 +149,7 @@ static int handle_c_code(const char *text, unsigned int size)
             continue;
         }
 
-        putchar(cc);
+        print_text("%c", cc);
     }
 
     clear_line();
@@ -203,7 +203,7 @@ static int handle_usage_code(const char *text, unsigned int size)
                 set_font('I');
             }
 
-            putchar(cc);
+            print_text("%c", cc);
             continue;
         }
 
@@ -212,7 +212,7 @@ static int handle_usage_code(const char *text, unsigned int size)
             continue;
         }
 
-        putchar(cc);
+        print_text("%c", cc);
     }
 
     break_line();
@@ -262,9 +262,9 @@ int handle_entity(const char *text, unsigned int size)
     entity[size] = '\0';
 
     if (strncmp(entity, "&#x", 3) == 0)
-        printf("\\[u%04lX]", strtoul(entity + 3, NULL, 16));
+        print_text("\\[u%04lX]", strtoul(entity + 3, NULL, 16));
     else if (strncmp(entity, "&#", 2) == 0)
-        printf("\\[u%04lX]", strtoul(entity + 2, NULL, 10));
+        print_text("\\[u%04lX]", strtoul(entity + 2, NULL, 10));
     else if (parse_named_entity(entity) != 0)
         warning("invalid HTML named entity: %s", entity);
 

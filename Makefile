@@ -94,7 +94,7 @@ format:
 .1.md.1:
 	$(MD2MANC) -d "$(DATE)" -S "md2manc $(VERSION)" $< > $@
 
-$(OBJS): md2manc.h
+$(OBJS) entities.o: md2manc.h
 $(DOCS): md2manc
 main.o: optparse.h
 

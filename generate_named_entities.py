@@ -12,6 +12,8 @@ import json
 with open(argv[1]) as file:
     entity_map = json.load(file)
 
+print('#include "md2manc.h"')
+print('')
 print('#include <stdio.h>')
 print('#include <strings.h>')
 print('')
@@ -26,8 +28,8 @@ for entity, definition in entity_map.items():
 
     print('    if (strcasecmp(entity, "' + entity + '") == 0) {')
 
-    for codepoint in definition['codepoints']:
-        print('        printf("\\\\[u%04X]", ' + str(codepoint) + ');')
+    for cp in definition['codepoints']:
+        print('        print_text("\\\\[u%04X]", ' + str(cp) + ');')
 
     print('        return 0;')
     print('    }')
