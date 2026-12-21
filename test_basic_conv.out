@@ -24,6 +24,12 @@ List item B.
 Numbered list item A.
 .IP (2) 7n
 Numbered list item B.
+.PP
+Code block:
+.IP \& 7n
+.nf
+print(\(dqHello, world!\(dq);
+.fi
 .SH
 Options
 .TP 7n

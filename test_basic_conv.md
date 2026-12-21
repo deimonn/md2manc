@@ -22,6 +22,12 @@ foo [-h|--help] [file...]
 1) Numbered list item A.
 2) Numbered list item B.
 
+Code block:
+
+```C
+print("Hello, world!");
+```
+
 # Options
 
 + **-h**, **--help**
