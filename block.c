@@ -239,12 +239,14 @@ int enter_code_block(MD_BLOCK_CODE_DETAIL *detail)
             new_block.type = c_synopsis;
         else if (strncasecmp("Usage", lang.text, lang.size) == 0)
             new_block.type = usage_synopsis;
+
+        push_block(new_block);
     } else {
         new_block.inset = "7n";
+        push_block(new_block);
         put_IP("\\&", "7n");
     }
 
-    push_block(new_block);
     put_instr("nf");
     return 0;
 }
