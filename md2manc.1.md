@@ -5,8 +5,8 @@ md2manc - convert markdown to roff man page
 # Synopsis
 
 ```Usage
-md2manc [-h|--help] [--version] [-t title] [-s section] [-d date] [-S source]
-        [-V volume] [--no-comment] [input-file]
+md2manc [-h|--help] [--version] [-t title] [-s section] [-d date]
+        [-S source] [-V volume] [--no-comment] [input-file]
 ```
 
 # Description
