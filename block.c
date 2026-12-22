@@ -253,8 +253,8 @@ int enter_code_block(MD_BLOCK_CODE_DETAIL *detail)
 
 int leave_code_block(void)
 {
-    pop_block();
     put_instr("fi");
+    pop_block();
     return 0;
 }
 
