@@ -1,0 +1,166 @@
+.TH TEST_BLOCK_NESTING 1 "" ""
+.nh
+.ad l
+.SH
+Name
+foo \- do something
+.SH
+Synopsis
+.nf
+Code block (in synopsis)
+.fi
+.IP \& 7n
+Code:
+.RS
+.nf
+Nested code block (in synopsis)
+.fi
+.RE
+.SH
+Description
+.IP \& 7n
+Indent me.
+.IP \& 7n
+Me also.
+.RS
+.IP \& 7n
+Indent me further.
+.IP \& 7n
+Continued block.
+.RE
+.RS
+.IP \(bu 2n
+Nested list
+.IP \(bu 2n
+Stuff
+.RE
+.RS
+.IP (1) 7n
+One
+.IP (2) 7n
+Two
+.RE
+.RS
+.TP 7n
+\fBTag\fP
+Definition
+.RE
+.IP \& 7n
+Nested code block:
+.RS
+.IP \& 7n
+.nf
+Code block
+.fi
+.RE
+.IP \(bu 2n
+List item A.
+.IP \(bu 2n
+List item B.
+.RS
+.IP \(bu 2n
+Nested list item.
+.IP \& 2n
+Code:
+.RS
+.IP \& 7n
+.nf
+Code block
+.fi
+.RE
+.IP \& 2n
+Nested list item second paragraph.
+.RS
+.IP \& 7n
+Block quote.
+.RE
+.IP \(bu 2n
+Testing ordered lists inside unordered list:
+.RS
+.IP (3) 7n
+Three
+.IP (4) 7n
+Four
+.RE
+.IP \(bu 2n
+And finally a definition:
+.RS
+.TP 7n
+\fBTag\fP
+Definition
+.RE
+.RE
+.IP \(bu 2n
+List item C.
+.IP (1) 7n
+Numbered list item A.
+.RS
+.IP \& 7n
+Block quote
+.RE
+.RS
+.IP \(bu 2n
+Unordered list
+.IP \(bu 2n
+And stuff
+.RE
+.IP \& 7n
+Code:
+.RS
+.IP \& 7n
+.nf
+Code block
+.fi
+.RE
+.RS
+.IP (5) 7n
+Five
+.IP (6) 7n
+Six
+.RE
+.IP \& 7n
+Continued paragraph.
+.IP (2) 7n
+Numbered list item B.
+.TP 7n
+\fBRandom tag\fP
+Some definition.
+.IP \& 7n
+Let's nest it further:
+.RS
+.TP 7n
+\fBNested tag\fP
+Subdefinition
+.TP 7n
+\fBOther nested tag\fP
+Other subdefinition
+.IP \& 7n
+Continued paragraph
+.RE
+.RS
+.IP \(bu 2n
+Unordered list item A.
+.IP \(bu 2n
+Unordered list item B.
+.RE
+.RS
+.IP \& 7n
+Block quote.
+.RE
+.RS
+.IP (7) 7n
+Seven
+.IP (8) 7n
+Eight
+.RE
+.IP \& 7n
+Code:
+.RS
+.IP \& 7n
+.nf
+Code block
+.fi
+.RE
+.TP 7n
+\fBOther tag\fP
+Other definition.
