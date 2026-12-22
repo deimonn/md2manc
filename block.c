@@ -235,10 +235,12 @@ int enter_code_block(MD_BLOCK_CODE_DETAIL *detail)
     if (in_synopsis_section) {
         MD_ATTRIBUTE lang = detail->lang;
 
-        if (strncasecmp("C", lang.text, lang.size) == 0)
-            new_block.type = c_synopsis;
-        else if (strncasecmp("Usage", lang.text, lang.size) == 0)
-            new_block.type = usage_synopsis;
+        if (lang.size) {
+            if (strncasecmp("C", lang.text, lang.size) == 0)
+                new_block.type = c_synopsis;
+            else if (strncasecmp("Usage", lang.text, lang.size) == 0)
+                new_block.type = usage_synopsis;
+        }
 
         push_block(new_block);
     } else {
