@@ -1,8 +1,5 @@
 #include "md2manc.h"
 
-#include <stdbool.h>
-#include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
 #define MAX_SPAN_NESTING 32
