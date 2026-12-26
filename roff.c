@@ -46,6 +46,8 @@ void set_font(char value)
 static void escape_text(const char *text, unsigned int length)
 {
     for (unsigned int i = 0; i < length; i++) {
+        assert("use break_line() to insert new lines" && text[i] != '\n');
+
         switch (text[i]) {
         case '-':
             printf("\\-");
@@ -55,9 +57,6 @@ static void escape_text(const char *text, unsigned int length)
             continue;
         case '\\':
             printf("\\e");
-            continue;
-        case '\n':
-            break_line();
             continue;
         default:
             putchar(text[i]);
