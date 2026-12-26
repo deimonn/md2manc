@@ -33,7 +33,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [ubuntu-26.04, macos-26, windows-2025]
+        runner: [ubuntu-26.04, macos-26-intel, windows-2025]
     uses: $/.github/workflows/reusable-build.yml
     with:
       runner: ${{ matrix.runner }}
