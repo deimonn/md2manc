@@ -55,3 +55,10 @@ Beyond that, if you wish to contribute changes to the project, just ensure it bu
 Feature-wise, the program is complete. New additions and changes are likely to be in the form of optimizations, correctness changes or minor conveniences only.
 
 However, there may be bugs or undesirable quirks, specially as the project currently lacks decent test coverage. Thus it'll remain in version 0._x_ until there's high certainty that the program is in good shape.
+
+The following TO-DO items remain to be completed before 1.0:
+
+- [ ] ≥90% test coverage
+- [ ] Make Synopsis section detection stricter
+- [ ] Implement warning suppression
+- [ ] Color diagnostics
