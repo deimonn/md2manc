@@ -101,8 +101,8 @@ static int tokenize_line(const char *line)
 
 static void highlight_line(void)
 {
-    bool set_variable_bold = token_eq(&tokens[0], "extern") ||
-                             token_eq(&tokens[0], "typedef");
+    bool set_variable_bold = (token_eq(&tokens[0], "extern") ||
+                              token_eq(&tokens[0], "typedef"));
     bool set_word_bold = false;
 
     for (int i = 0; i < token_count; i++) {
