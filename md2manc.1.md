@@ -139,7 +139,7 @@ Additionally, relative links in headings won't generate a warning and will just 
 
 # Reporting bugs
 
-If you think you've found a bug, please open an issue in <https://github.com/deimonn/md2manc/issues> or email <deimonn@outlook.com>.
+For reporting a bug, please open an issue in <https://github.com/deimonn/md2manc/issues> or email <deimonn@outlook.com>.
 
 # See also
 

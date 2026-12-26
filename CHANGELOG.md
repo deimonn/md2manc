@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Project no longer requires Meson to build, only plain UNIX utilities
 - Official releases are now statically linked and should not have dependencies on anything other than libc; they also now ship with **raisetrace** included
+- Minor documentation touch-ups
 
 ### Fixed
 
