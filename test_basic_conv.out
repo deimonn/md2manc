@@ -29,6 +29,10 @@ Code block:
 .IP \& 7n
 .nf
 print(\(dqHello, world!\(dq);
+.IP \& 7n
+if (x == y) {
+    // ...
+}
 .fi
 .SH
 Options

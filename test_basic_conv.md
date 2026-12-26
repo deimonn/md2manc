@@ -26,6 +26,10 @@ Code block:
 
 ```C
 print("Hello, world!");
+
+if (x == y) {
+    // ...
+}
 ```
 
 # Options
