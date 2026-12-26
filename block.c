@@ -235,9 +235,9 @@ int enter_code_block(MD_BLOCK_CODE_DETAIL *detail)
 
         if (lang.size) {
             if (strncasecmp("C", lang.text, lang.size) == 0)
-                new_block.type = c_synopsis;
+                new_block.highlighting = c_highlighting;
             else if (strncasecmp("Usage", lang.text, lang.size) == 0)
-                new_block.type = usage_synopsis;
+                new_block.highlighting = usage_highlighting;
         }
 
         push_block(new_block);

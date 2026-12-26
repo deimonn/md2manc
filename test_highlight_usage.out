@@ -1,0 +1,14 @@
+.TH TEST_HIGHLIGHT_USAGE 1 "" ""
+.nh
+.ad l
+.SH
+Name
+usage_highlighting \- testing usage highlighting features
+.SH
+Synopsis
+.nf
+\fBmd2manc\fP [\fB\-h\fP|\fB\-\-help\fP] [\fB\-\-version\fP] [\fB\-t\fP \fItitle\fP] [\fB\-s\fP \fIsection\fP] [\fB\-d\fP \fIdate\fP]
+        [\fB\-S\fP \fIsource\fP] [\fB\-V\fP \fIvolume\fP] [\fB\-\-no\-comment\fP] [\fIinput\-file\fP]
+.PP
+\fBfoo\fP [\fB\-\-prefix\fP=\fIpath\fP] [\fB\-\-color\fP[=\fImode\fP]]
+.fi

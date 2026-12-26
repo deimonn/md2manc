@@ -48,7 +48,8 @@ LDFLAGS =
 LDLIBS = -lmd4c $$([ $(RAISETRACE) = 1 ] && echo -lraisetrace -lbacktrace)
 
 # object list
-OBJS = block.o diagnostic.o main.o roff.o span.o text.o
+OBJS = block.o diagnostic.o highlight_c.o highlight_usage.o main.o roff.o \
+       span.o text.o
 # manpage list
 DOCS = md2manc.1
 
@@ -72,6 +73,10 @@ check: md2manc
 		| diff -b - test_block_nesting.out
 	./md2manc --no-comment test_heading_link.md 2>/dev/null \
 		| diff -b - test_heading_link.out
+	./md2manc --no-comment test_highlight_c.md \
+		| diff -b - test_highlight_c.out
+	./md2manc --no-comment test_highlight_usage.md \
+		| diff -b - test_highlight_usage.out
 	./md2manc --no-comment test_span_nesting.md \
 		| diff -b - test_span_nesting.out
 

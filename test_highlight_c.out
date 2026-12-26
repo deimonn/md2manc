@@ -1,0 +1,41 @@
+.TH TEST_HIGHLIGHT_C 1 "" ""
+.nh
+.ad l
+.SH
+Name
+c_highlighting \- testing c highlighting features
+.SH
+Synopsis
+.nf
+#define \fBFOO\fP 0
+#define \fBBAR\fP 1
+.PP
+#define \fBFOO\fP() /* ... */
+#define \fBFOO\fP(\fIA\fP, \fIB\fP, \fIC\fP) /* ... */
+#define \fBFOO\fP(\fIA\fP, ...) /* ... */
+.PP
+struct \fBfoo\fP {
+    int \fIx\fP;
+    int \fIy\fP;
+    int \fIz\fP;
+    int \fIdata\fP[];
+};
+.PP
+union \fBbar\fP {
+    struct \fBfoo\fP \fIfoo\fP;
+    int \fIarr\fP[3];
+};
+.PP
+void \fBfoo\fP();
+void \fBfoo\fP(void);
+void \fBfoo\fP(int \fIx\fP, int \fIy\fP, int \fIz\fP);
+void \fBfoo\fP(int \fIx\fP, ...);
+.PP
+extern int \fBfoo\fP;
+extern int \fBbar\fP[3];
+.PP
+extern int (*\fBfoo\fP)(void);
+extern int \fBfoo\fP(int (*\fIbar\fP)(void));
+extern int (*\fBsome_callback\fP)(const char *\fIparam1\fP, const char *\fIparam2\fP,
+                            const char *\fIparam3\fP);
+.fi

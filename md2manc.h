@@ -36,15 +36,22 @@ enum block_type {
     unordered_list,
     definition_list,
     list_item,
-    code_block,
-    c_synopsis,
-    usage_synopsis
+    code_block
+};
+
+/* Determines what kind of highlighting should be performed for a code_block. */
+enum highlighting_type {
+    no_highlighting,
+    c_highlighting,
+    usage_highlighting
 };
 
 /* Block context. */
 struct block {
     /* Type of the block. */
     enum block_type type;
+    /* Type of highlighting to perform for the code_block. */
+    enum highlighting_type highlighting;
     /* Skip this number of following paragraph instructions. */
     int paragraph_traps;
     /* Next ordered list cardinal. */
@@ -113,6 +120,22 @@ void error(const char *format, ...) md2manc_printf(1, 2);
 
 /* Parses an HTML named entity like &LT; and prints equivalent roff. */
 int parse_named_entity(const char *entity);
+
+//===============//
+// highlight_c.c //
+//===============//
+
+/* Parses and generates highlighted output for a given C synopsis line. The line
+ * should be null-terminated and stripped of its line ending. */
+void highlight_c(const char *line);
+
+//===================//
+// highlight_usage.c //
+//===================//
+
+/* Parses and generates highlighted output for a given usage synopsis line. The
+ * line should be null-terminated and stripped of its line ending. */
+void highlight_usage(const char *line);
 
 //========//
 // roff.c //

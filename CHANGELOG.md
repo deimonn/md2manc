@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - Added highlighting for `#define` macro definitions in the synopsis
+- Added proper highlighting for variable declarations with function pointer type
 
 ### Changed
 
