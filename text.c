@@ -5,15 +5,15 @@
 #include <string.h>
 #include <strings.h>
 
-#define MAX_HIGHLIGHT_LINE_LENGTH 1024
+#define MAX_CODE_BLOCK_LINE_LENGTH 1024
 
-static char line[MAX_HIGHLIGHT_LINE_LENGTH];
+static char line[MAX_CODE_BLOCK_LINE_LENGTH];
 static unsigned int line_length = 0;
 
 static void append_to_line(const char *text, unsigned int size)
 {
-    if (line_length + size > MAX_HIGHLIGHT_LINE_LENGTH) {
-        error("line in syntax highlighted code is too long (≥1 KiB)");
+    if (line_length + size > MAX_CODE_BLOCK_LINE_LENGTH) {
+        error("line in code block is too long (≥1 KiB)");
         exit(1);
     }
 
@@ -75,7 +75,7 @@ int handle_entity(const char *text, unsigned int size)
 
 int handle_code(const char *text, unsigned int size)
 {
-    if (block->type != code_block || block->highlighting == no_highlighting) {
+    if (block->type != code_block) {
         put_text(text, size);
         return 0;
     }
@@ -85,9 +85,18 @@ int handle_code(const char *text, unsigned int size)
     if (text[size - 1] != '\n')
         return 0;
 
-    line[line_length - 1] = '\0';
+    line[--line_length] = '\0';
 
     switch (block->highlighting) {
+    case no_highlighting:
+        if (line_length == 0) {
+            push_paragraph();
+            break;
+        }
+
+        put_text(line, line_length);
+        break_line();
+        break;
     case c_highlighting:
         highlight_c(line);
         break;
