@@ -76,8 +76,8 @@ check: md2manc
 		| diff -b - test_span_nesting.out
 
 clean:
-	-rm -f compile_flags.txt md2manc md2manc.exe entities.c entities.o \
-	       app.info *.gcno *.gcda $(OBJS) $(DOCS) $(TESTS)
+	-rm -f md2manc md2manc.exe entities.c entities.o app.info *.gcno *.gcda
+	-rm -f $(OBJS) $(DOCS) $(TESTS)
 	-rm -rf html_report/
 
 cov:
