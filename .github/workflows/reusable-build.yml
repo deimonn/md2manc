@@ -58,7 +58,7 @@ jobs:
       - name: Build md2manc
         run: |
           make CC=cc \
-               CFLAGS="$CFLAGS -Istaging/md4c/include -Istaging/raisetrace/include -Wall -Wextra -Wpedantic -Wvla" \
+               CFLAGS="$CFLAGS -Istaging/md4c/include -Istaging/raisetrace/include -Wall -Wextra -Wpedantic -Wvla -Wno-parentheses" \
                LDFLAGS="-Lstaging/md4c/lib -Lstaging/raisetrace/lib"
         env:
           CFLAGS: ${{ case(inputs.build-type == 'Debug', '-g -O0', '-O2 -DNDEBUG') }}
@@ -66,7 +66,7 @@ jobs:
       - name: Test md2manc
         run: |
           make CC=cc \
-               CFLAGS="$CFLAGS -Istaging/md4c/include -Istaging/raisetrace/include -Wall -Wextra -Wpedantic -Wvla" \
+               CFLAGS="$CFLAGS -Istaging/md4c/include -Istaging/raisetrace/include -Wall -Wextra -Wpedantic -Wvla -Wno-parentheses" \
                LDFLAGS="-Lstaging/md4c/lib -Lstaging/raisetrace/lib" check
         env:
           CFLAGS: ${{ case(inputs.build-type == 'Debug', '-g -O0', '-O2 -DNDEBUG') }}
