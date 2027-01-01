@@ -5,8 +5,9 @@ md2manc - convert markdown to roff man page
 # Synopsis
 
 ```Usage
-md2manc [-h|--help] [--version] [-t title] [-s section] [-d date]
-        [-S source] [-V volume] [--no-comment] [input-file]
+md2manc [-h|--help] [--version] [-o output-file] [-t title]
+        [-s section] [-d date] [-S source] [-V volume] [--no-comment]
+        [input-file]
 ```
 
 # Description
@@ -26,6 +27,10 @@ With no _input-file_, the _title_ defaults to UNTITLED. Use **-t** to set it exp
 + **--version**
 
   If passed, the tool just prints the program version and exits.
+
++ **-o**, **--out** _output-file_
+
+  Specifies where generated roff output should be written to. By default, the program writes to standard output.
 
 + **-t**, **--title** _title_
 

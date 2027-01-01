@@ -2,6 +2,7 @@
 #define _MD2MANC_H
 
 #include <stdbool.h>
+#include <stdio.h>
 
 #include <md4c.h>
 
@@ -140,6 +141,9 @@ void highlight_usage(const char *line);
 //========//
 // roff.c //
 //========//
+
+/* Sets the stream to write roff output to. */
+void set_output(FILE *file);
 
 /* Resets the font back to 'P' and starts a new line if not already at the start
  * of one. */

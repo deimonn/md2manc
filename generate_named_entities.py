@@ -14,7 +14,6 @@ with open(argv[1]) as file:
 
 print('#include "md2manc.h"')
 print('')
-print('#include <stdio.h>')
 print('#include <strings.h>')
 print('')
 print('/* LCOV_EXCL_START */')

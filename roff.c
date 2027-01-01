@@ -2,12 +2,18 @@
 
 #include <assert.h>
 #include <stdarg.h>
-#include <stdio.h>
 #include <string.h>
 
 static char font = 'P';
 static bool start_of_line = true;
 static bool instruction = false;
+
+FILE *out;
+
+void set_output(FILE *file)
+{
+    out = file;
+}
 
 void break_line(void)
 {
@@ -16,10 +22,10 @@ void break_line(void)
 
     if (font != 'P') {
         font = 'P';
-        printf("\\fP");
+        fprintf(out, "\\fP");
     }
 
-    putchar('\n');
+    fputc('\n', out);
 
     start_of_line = true;
     instruction = false;
@@ -35,11 +41,11 @@ void set_font(char value)
     if (font == value)
         return;
     if (font != 'P' && value != 'P')
-        printf("\\fP");
+        fprintf(out, "\\fP");
 
     font = value;
 
-    printf("\\f%c", value);
+    fprintf(out, "\\f%c", value);
     start_of_line = false;
 }
 
@@ -50,16 +56,16 @@ static void escape_text(const char *text, unsigned int length)
 
         switch (text[i]) {
         case '-':
-            printf("\\-");
+            fprintf(out, "\\-");
             continue;
         case '"':
-            printf("\\(dq");
+            fprintf(out, "\\(dq");
             continue;
         case '\\':
-            printf("\\e");
+            fprintf(out, "\\e");
             continue;
         default:
-            putchar(text[i]);
+            fputc(text[i], out);
             continue;
         }
     }
@@ -72,7 +78,7 @@ void put_text(const char *text, unsigned int length)
     if (instruction)
         break_line();
     if (start_of_line && text[0] == '.')
-        printf("\\&");
+        fprintf(out, "\\&");
 
     start_of_line = false;
     escape_text(text, length);
@@ -87,7 +93,7 @@ void print_text(const char *format, ...)
     va_start(args, format);
 
     start_of_line = false;
-    vprintf(format, args);
+    vfprintf(out, format, args);
 
     va_end(args);
 }
@@ -97,7 +103,7 @@ void put_instr(const char *instr)
     break_line();
 
     start_of_line = false;
-    printf(".%s", instr);
+    fprintf(out, ".%s", instr);
 
     instruction = true;
 }
@@ -108,15 +114,15 @@ void put_param(const char *param, unsigned int length)
 
     bool needs_quoting = length == 0 || memchr(param, ' ', length);
 
-    putchar(' ');
+    fputc(' ', out);
 
     if (needs_quoting)
-        putchar('"');
+        fputc('"', out);
 
     escape_text(param, length);
 
     if (needs_quoting)
-        putchar('"');
+        fputc('"', out);
 }
 
 void print_param(const char *format, ...)
@@ -127,8 +133,8 @@ void print_param(const char *format, ...)
     va_list args;
     va_start(args, format);
 
-    putchar(' ');
-    vprintf(format, args);
+    fputc(' ', out);
+    vfprintf(out, format, args);
 
     va_end(args);
 }
@@ -142,9 +148,9 @@ void print_comment(const char *format, ...)
 
     break_line();
 
-    printf(".\\\" ");
-    vprintf(format, args);
-    putchar('\n');
+    fprintf(out, ".\\\" ");
+    vfprintf(out, format, args);
+    fputc('\n', out);
 
     va_end(args);
 }

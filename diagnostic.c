@@ -1,7 +1,6 @@
 #include "md2manc.h"
 
 #include <stdarg.h>
-#include <stdio.h>
 
 int warning(const char *format, ...)
 {

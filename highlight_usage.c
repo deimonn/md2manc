@@ -3,8 +3,6 @@
 #include <ctype.h>
 #include <string.h>
 
-#include <stdio.h>
-
 #define MAX_TOKENIZED_LENGTH 512
 
 enum token_kind {
