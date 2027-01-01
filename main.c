@@ -361,6 +361,36 @@ static void infer_title_and_section(char *path)
     section = sect + 1;
 }
 
+static FILE *get_instream(const char *inpath)
+{
+    if (!inpath)
+        return stdin;
+
+    FILE *instream = fopen(inpath, "r");
+
+    if (!instream) {
+        error("failed to open '%s' for reading: %s", inpath, strerror(errno));
+        exit(1);
+    }
+
+    return instream;
+}
+
+static FILE *get_outstream(const char *outpath)
+{
+    if (!outpath)
+        return stdout;
+
+    FILE *outstream = fopen(outpath, "w");
+
+    if (!outstream) {
+        error("failed to open '%s' for writing: %s", outpath, strerror(errno));
+        exit(1);
+    }
+
+    return outstream;
+}
+
 int main(int argc, char **argv)
 {
 #if _HAS_RAISETRACE
@@ -375,35 +405,13 @@ int main(int argc, char **argv)
         exit(1);
     }
 
-    FILE *instream;
+    FILE *instream = get_instream(inpath);
+    FILE *outstream = get_outstream(outpath);
 
-    if (inpath) {
-        instream = fopen(inpath, "r");
-
-        if (!instream) {
-            error("failed to open %s: %s", inpath, strerror(errno));
-            exit(1);
-        }
-
+    if (inpath)
         infer_title_and_section(inpath);
-    } else {
-        instream = stdin;
-    }
 
-    FILE *outstream;
-
-    if (outpath) {
-        outstream = fopen(outpath, "w");
-
-        if (!outstream) {
-            error("failed to open %s: %s", outpath, strerror(errno));
-            exit(1);
-        }
-
-        set_output(outstream);
-    } else {
-        set_output(stdout);
-    }
+    set_output(outstream);
 
     char *input;
     size_t size;
