@@ -10,6 +10,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Added `--out OUTFILE` flag that can be used to specify where to write generated roff output to
 
+### Fixed
+
+- Passing more than one input now exits with code 2 instead of 1, as documented
+
 ## [0.3.0](https://github.com/deimonn/md2manc/compare/0.2.0...0.3.0) - 2026-12-26
 
 ### Added

@@ -401,7 +401,7 @@ int main(int argc, char **argv)
 
     if (inarg + 1 < argc) {
         error("cannot process more than one input file at a time");
-        exit(1);
+        exit(2);
     }
 
     FILE *instream = get_instream(inpath);
