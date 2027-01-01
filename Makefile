@@ -2,7 +2,7 @@
 .SUFFIXES: .1 .1.md
 
 # project version
-VERSION = 0.3.0
+VERSION = 0.4.0
 # date that documentation should report
 DATE = $$(date +%Y-%m-%d)
 
