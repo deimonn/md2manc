@@ -15,6 +15,11 @@
 #include <libgen.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
+
+#ifndef _WIN32
+#include <sys/wait.h>
+#endif
 
 //==============//
 // Command line //
@@ -28,6 +33,7 @@ static const char *const usage =
     "  --version     print program version\n"
     "\n"
     "  -o, --out OUTFILE  write output to OUTFILE\n"
+    "  -p, --preview      preview output using man\n"
     "\n"
     "  -t, --title TITLE      set man page title\n"
     "  -s, --section SECTION  set man page section number\n"
@@ -47,6 +53,7 @@ static const char *const usage =
 static const char *const version = "md2manc version %s\n";
 
 static const char *outpath = NULL;
+static bool preview = false;
 
 static const char *title = NULL;
 static const char *section = NULL;
@@ -65,6 +72,7 @@ static const struct optparse_long longopts[] = {
     {"help", 'h', OPTPARSE_NONE},
     {"version", longopt_version, OPTPARSE_NONE},
     {"output", 'o', OPTPARSE_REQUIRED},
+    {"preview", 'p', OPTPARSE_NONE},
     {"title", 't', OPTPARSE_REQUIRED},
     {"section", 's', OPTPARSE_REQUIRED},
     {"date", 'd', OPTPARSE_REQUIRED},
@@ -92,6 +100,9 @@ static int parse_options(char **argv)
             exit(0);
         case 'o':
             outpath = options.optarg;
+            continue;
+        case 'p':
+            preview = true;
             continue;
         case 't':
             title = options.optarg;
@@ -390,6 +401,25 @@ static FILE *get_outstream(const char *outpath)
     return outstream;
 }
 
+static void preview_in_man_pager(void)
+{
+    char *man = getenv("MAN");
+
+    if (!man)
+        man = "man";
+
+#ifndef _WIN32
+    pid_t pid = fork();
+
+    if (pid == 0)
+        execlp(man, man, outpath, NULL);
+
+    waitpid(pid, NULL, 0);
+#else
+    spawnlp(P_WAIT, man, man, outpath, NULL);
+#endif
+}
+
 int main(int argc, char **argv)
 {
 #if _HAS_RAISETRACE
@@ -402,6 +432,13 @@ int main(int argc, char **argv)
     if (inarg + 1 < argc) {
         error("cannot process more than one input file at a time");
         exit(2);
+    }
+
+    bool tempfile = false;
+
+    if (preview && !outpath) {
+        outpath = tmpnam(NULL);
+        tempfile = true;
     }
 
     FILE *instream = get_instream(inpath);
@@ -421,6 +458,12 @@ int main(int argc, char **argv)
     int result = convert_markdown(input, size);
 
     free(input);
+    fclose(outstream);
+
+    if (preview)
+        preview_in_man_pager();
+    if (tempfile)
+        unlink(outpath);
 
     return result == -1 ? 1 : 0;
 }

@@ -5,9 +5,9 @@ md2manc - convert markdown to roff man page
 # Synopsis
 
 ```Usage
-md2manc [-h|--help] [--version] [-o output-file] [-t title]
-        [-s section] [-d date] [-S source] [-V volume] [--no-comment]
-        [input-file]
+md2manc [-h|--help] [--version] [-o output-file] [-p|--preview]
+        [-t title] [-s section] [-d date] [-S source] [-V volume]
+        [--no-comment] [input-file]
 ```
 
 # Description
@@ -31,6 +31,10 @@ With no _input-file_, the _title_ defaults to UNTITLED. Use **-t** to set it exp
 + **-o**, **--out** _output-file_
 
   Specifies where generated roff output should be written to. By default, the program writes to standard output.
+
++ **-p**, **--preview**
+
+  Feed the output to a man program after conversion. Will use the man program specified by the **MAN** environment variable; if its not set, defaults to **man**.
 
 + **-t**, **--title** _title_
 
@@ -141,6 +145,12 @@ Additionally, relative links in headings won't generate a warning and will just 
 + **2**
 
   Bad command line.
+
+# Environment
+
++ **MAN**
+
+  Specifies which man program to use for previewing after conversion when **--preview** is passed. Defaults to **man** if unset.
 
 # Reporting bugs
 

@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - Added `--out OUTFILE` flag that can be used to specify where to write generated roff output to
+- Added `--preview` flag that feeds the output to a man program after conversion for quick previewing
 
 ### Fixed
 
